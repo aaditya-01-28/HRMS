@@ -13,6 +13,7 @@ import com.example.admindashboard.service.GoalBurnChartService;
 import jakarta.servlet.http.HttpSession;
 import com.example.admindashboard.model.BurnChartPoint;
 import java.util.List;
+import java.security.Principal;
 import java.time.LocalDate;
 import java.time.temporal.ChronoUnit;
 @Controller
@@ -181,7 +182,25 @@ public class GoalController {
     }
 
     @GetMapping("/archive/{goalId}")
-    public String archiveGoal(@PathVariable Long goalId) {
+    public String archiveGoal(@PathVariable Long goalId, Principal principal, HttpSession session) {
+        Goal goal = goalService.getGoalById(goalId);
+        if (goal == null) {
+            return "redirect:/employee/my-goals";
+        }
+
+        // Ownership verification: user must own the goal, or be the assigner
+        String currentUsername = principal != null ? principal.getName() : null;
+        if (currentUsername == null && session != null && session.getAttribute("loggedInUser") != null) {
+            currentUsername = ((User) session.getAttribute("loggedInUser")).getUsername();
+        }
+
+        if (currentUsername != null && goal.getUser() != null) {
+            boolean isOwner = currentUsername.equalsIgnoreCase(goal.getUser().getUsername());
+            boolean isAssigner = goal.getAssignedBy() != null && currentUsername.equalsIgnoreCase(goal.getAssignedBy().getUsername());
+            if (!isOwner && !isAssigner) {
+                return "redirect:/employee/my-goals?error=unauthorized";
+            }
+        }
 
         goalService.archiveGoal(goalId);
 

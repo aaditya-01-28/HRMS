@@ -25,15 +25,9 @@
 
                 * {
             box-sizing: border-box;
-            border-radius: 0 !important;
-        }
+            }
 
-        body, button, input, select, textarea, h1, h2, h3, h4, h5, h6, p, label, th, td {
-            font-family: Arial, sans-serif;
-        }
-
-        span:not([class*="fa-"]), a:not([class*="fa-"]) {
-            font-family: Arial, sans-serif;
+        body, button, input, select, textarea, h1, h2, h3, h4, h5, h6, p, label, th, td { font-family: 'Plus Jakarta Sans', system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
         }
 
         /* Protect FontAwesome webfont icons from Arial overrides */
@@ -125,6 +119,11 @@
         .status-approved { background: rgba(67, 160, 71, 0.1); color: var(--med-green); border: 1px solid rgba(67, 160, 71, 0.2); }
         .status-rejected { background: rgba(229, 57, 53, 0.1); color: var(--med-red); border: 1px solid rgba(229, 57, 53, 0.2); }
 
+    
+        /* FontAwesome glyph protection */
+        .fa,.fas,.far,.fab,.fal,.fa-solid,.fa-regular,.fa-brands,[class^="fa-"],[class*=" fa-"]{font-family:'Font Awesome 6 Free','Font Awesome 6 Brands','FontAwesome'!important;}
+        .fas,.fa-solid{font-weight:900!important;}.far,.fa-regular{font-weight:400!important;}
+        .fab,.fa-brands{font-family:'Font Awesome 6 Brands'!important;font-weight:400!important;}
     </style>
 </head>
 <body>

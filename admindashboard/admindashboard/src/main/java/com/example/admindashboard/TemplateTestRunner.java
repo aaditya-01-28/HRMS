@@ -1,11 +1,13 @@
 package com.example.admindashboard;
 
 import org.springframework.boot.CommandLineRunner;
+import org.springframework.context.annotation.Profile;
 import org.springframework.stereotype.Component;
 import org.thymeleaf.TemplateEngine;
 import org.thymeleaf.context.Context;
 
 @Component
+@Profile("test")
 public class TemplateTestRunner implements CommandLineRunner {
 
     private final TemplateEngine templateEngine;

@@ -3,13 +3,10 @@
 <head>
     <meta charset="UTF-8"/>
     <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-    <title>Payroll & Tax &mdash; Textora Technology</title>
+    <title>Payroll &amp; Tax &mdash; Textora Technology</title>
     <link rel="icon" type="image/png" href="/images/textoratech2-logo.png">
     
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"/>
-    
-    
-
     <link rel="stylesheet" th:href="@{/css/base/reset.css}"/>
     <link rel="stylesheet" th:href="@{/css/base/variables.css}"/>
     <link rel="stylesheet" th:href="@{/css/base/typography.css}"/>
@@ -18,148 +15,287 @@
     <link rel="stylesheet" th:href="@{/css/components/buttons.css}"/>
     
     <style>
+        :root {
+            --primary-accent: #2563eb;
+            --primary-hover: #1d4ed8;
+            --surface-card: #ffffff;
+            --border-soft: #e2e8f0;
+            --text-main: #0f172a;
+            --text-muted: #64748b;
+        }
+
         .tax-header {
             display: flex;
             justify-content: space-between;
             align-items: center;
-            margin-bottom: 24px;
-        }
-        
-        .tax-logo {
-            width: 80px;
-            height: 80px;
-            object-fit: cover;
-            border-radius: 50%;
-        }
-        
-        .tax-user-profile {
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            gap: 8px;
-        }
-        
-        .tax-user-icon {
-            width: 48px;
-            height: 48px;
-            background-color: #000;
-            color: #fff;
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 24px;
-            overflow: hidden;
-        }
-        .tax-user-icon i {
-            margin-top: 10px;
-        }
-        
-        .tax-user-name {
-            font-size: 15px;
-            font-weight: 500;
-            color: #333;
+            margin-bottom: 32px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid #f1f5f9;
         }
         
         .page-title-large {
-            font-size: 32px;
-            font-weight: 700;
-            color: #000;
-            margin-bottom: 60px;
+            font-size: 28px;
+            font-weight: 800;
+            color: #0f172a;
+            letter-spacing: -0.02em;
         }
         
         .payroll-items-grid {
             display: grid;
             grid-template-columns: repeat(3, 1fr);
-            gap: 80px 40px;
+            gap: 40px 32px;
         }
         
         .payroll-item {
             display: flex;
             flex-direction: column;
+            background: #ffffff;
+            border: 1px solid #e2e8f0;
+            border-radius: 16px;
+            padding: 24px;
+            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.02);
+            transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+        }
+
+        .payroll-item:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 12px 28px rgba(0, 0, 0, 0.05);
+            border-color: #cbd5e1;
         }
         
         .item-header {
             display: flex;
             align-items: center;
-            gap: 12px;
-            margin-bottom: 24px;
+            gap: 14px;
+            margin-bottom: 20px;
         }
         
-        .item-icon {
-            font-size: 26px;
-            color: #2b5dff;
+        .item-icon-box {
+            width: 44px;
+            height: 44px;
+            border-radius: 12px;
+            background: #eff6ff;
+            color: #2563eb;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
         }
         
         .item-title {
-            font-size: 22px;
+            font-size: 19px;
             font-weight: 700;
-            color: #000;
+            color: #0f172a;
+            letter-spacing: -0.01em;
         }
         
         .item-selects {
             display: flex;
-            gap: 16px;
+            gap: 12px;
             margin-bottom: 24px;
         }
         
         .item-select {
-            height: 40px;
-            border: 1px solid #b0b0b0;
-            border-radius: 20px;
+            height: 42px;
+            border: 1.5px solid #cbd5e1;
+            border-radius: 10px;
             padding: 0 16px;
             font-size: 14px;
-            color: #555;
+            font-weight: 500;
+            color: #1e293b;
             outline: none;
             flex: 1;
-            background-color: white;
+            background-color: #f8fafc;
             appearance: none;
-            background-image: url("data:image/svg+xml;charset=US-ASCII,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22292.4%22%20height%3D%22292.4%22%3E%3Cpath%20fill%3D%22%23666666%22%20d%3D%22M287%2069.4a17.6%2017.6%200%200%200-13-5.4H18.4c-5%200-9.3%201.8-12.9%205.4A17.6%2017.6%200%200%200%200%2082.2c0%205%201.8%209.3%205.4%2012.9l128%20127.9c3.6%203.6%207.8%205.4%2012.8%205.4s9.2-1.8%2012.8-5.4L287%2095c3.5-3.5%205.4-7.8%205.4-12.8%200-5-1.9-9.2-5.5-12.8z%22%2F%3E%3C%2Fsvg%3E");
+            background-image: url("data:image/svg+xml;charset=US-ASCII,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22292.4%22%20height%3D%22292.4%22%3E%3Cpath%20fill%3D%22%2364748b%22%20d%3D%22M287%2069.4a17.6%2017.6%200%200%200-13-5.4H18.4c-5%200-9.3%201.8-12.9%205.4A17.6%2017.6%200%200%200%200%2082.2c0%205%201.8%209.3%205.4%2012.9l128%20127.9c3.6%203.6%207.8%205.4%2012.8%205.4s9.2-1.8%2012.8-5.4L287%2095c3.5-3.5%205.4-7.8%205.4-12.8%200-5-1.9-9.2-5.5-12.8z%22%2F%3E%3C%2Fsvg%3E");
             background-repeat: no-repeat;
-            background-position: right 16px center;
+            background-position: right 14px center;
             background-size: 10px;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .item-select:focus {
+            border-color: #2563eb;
+            background-color: #ffffff;
+            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
         }
         
         .item-actions {
             display: flex;
-            gap: 16px;
+            gap: 12px;
             align-items: center;
+            margin-top: auto;
         }
         
         .action-btn-blue {
-            background-color: #2b5dff;
-            color: white;
+            background-color: #2563eb;
+            color: #ffffff;
             border: none;
-            border-radius: 8px;
-            padding: 10px 24px;
-            font-size: 15px;
-            font-weight: 500;
+            border-radius: 10px;
+            padding: 11px 22px;
+            font-size: 14px;
+            font-weight: 600;
             cursor: pointer;
             text-decoration: none;
             display: inline-flex;
             align-items: center;
+            gap: 8px;
             justify-content: center;
+            flex: 1;
+            transition: all 0.2s;
+            box-shadow: 0 2px 6px rgba(37, 99, 235, 0.25);
+        }
+        
+        .action-btn-blue:hover {
+            background-color: #1d4ed8;
+            transform: translateY(-1px);
+            box-shadow: 0 4px 12px rgba(37, 99, 235, 0.35);
+            color: #ffffff;
         }
         
         .action-btn-eye {
             width: 44px;
-            height: 40px;
-            background-color: #c4c4c4;
-            color: #000;
-            border: none;
-            border-radius: 8px;
+            height: 42px;
+            background-color: #f1f5f9;
+            color: #334155;
+            border: 1px solid #cbd5e1;
+            border-radius: 10px;
             display: flex;
             align-items: center;
             justify-content: center;
-            font-size: 18px;
+            font-size: 16px;
             cursor: pointer;
+            transition: all 0.2s;
+            flex-shrink: 0;
         }
+
+        .action-btn-eye:hover {
+            background-color: #e2e8f0;
+            color: #0f172a;
+            border-color: #94a3b8;
+        }
+
+        /* Modal Styles */
+        .custom-modal-backdrop {
+            display: none;
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(15, 23, 42, 0.6);
+            backdrop-filter: blur(4px);
+            z-index: 9999;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .custom-modal-content {
+            background: #ffffff;
+            border-radius: 20px;
+            max-width: 680px;
+            width: 100%;
+            max-height: 90vh;
+            overflow-y: auto;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+            border: 1px solid #e2e8f0;
+            animation: modalFadeIn 0.2s ease-out;
+        }
+
+        @keyframes modalFadeIn {
+            from { opacity: 0; transform: scale(0.96); }
+            to { opacity: 1; transform: scale(1); }
+        }
+
+        .modal-header-styled {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 24px;
+            border-bottom: 1px solid #e2e8f0;
+            background: #f8fafc;
+            border-top-left-radius: 20px;
+            border-top-right-radius: 20px;
+        }
+
+        .modal-title-styled {
+            font-size: 18px;
+            font-weight: 700;
+            color: #0f172a;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .modal-close-btn {
+            background: none;
+            border: none;
+            font-size: 20px;
+            color: #64748b;
+            cursor: pointer;
+            padding: 4px;
+            border-radius: 6px;
+            line-height: 1;
+        }
+
+        .modal-close-btn:hover {
+            color: #0f172a;
+            background: #e2e8f0;
+        }
+
+        .modal-body-styled {
+            padding: 24px;
+        }
+
+        .modal-footer-styled {
+            padding: 16px 24px;
+            border-top: 1px solid #e2e8f0;
+            background: #f8fafc;
+            display: flex;
+            justify-content: flex-end;
+            gap: 12px;
+            border-bottom-left-radius: 20px;
+            border-bottom-right-radius: 20px;
+        }
+
+        .data-table-simple {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 16px;
+        }
+
+        .data-table-simple th, .data-table-simple td {
+            padding: 10px 14px;
+            font-size: 14px;
+            border-bottom: 1px solid #f1f5f9;
+            text-align: left;
+        }
+
+        .data-table-simple th {
+            color: #64748b;
+            font-weight: 600;
+            background: #f8fafc;
+        }
+
+        .data-table-simple td.numeric, .data-table-simple th.numeric {
+            text-align: right;
+        }
+
+        .badge-soft {
+            display: inline-block;
+            padding: 4px 10px;
+            font-size: 12px;
+            font-weight: 600;
+            border-radius: 20px;
+        }
+        .badge-success { background: #dcfce7; color: #15803d; }
+        .badge-blue { background: #dbeafe; color: #1e40af; }
         
         @media (max-width: 1200px) {
-            .payroll-items-grid { grid-template-columns: repeat(2, 1fr); gap: 60px 40px; }
+            .payroll-items-grid { grid-template-columns: repeat(2, 1fr); gap: 30px 24px; }
         }
         @media (max-width: 768px) {
             .payroll-items-grid { grid-template-columns: 1fr; }
+            .tax-header { flex-direction: column; align-items: flex-start; gap: 16px; }
         }
     </style>
 </head>
@@ -172,19 +308,21 @@
         
         <div class="tax-header">
             <div style="display: flex; align-items: center; gap: 20px;">
-                <img th:src="@{/images/textora-logo.png}" alt="Logo" class="tax-logo" style="margin: 0;">
-                <h1 class="page-title-large" style="margin: 0;">Payroll & Tax</h1>
+                <img th:src="@{/images/Textora_Light_Background.svg}" src="/images/Textora_Light_Background.svg" alt="Textora Technology" onerror="this.onerror=null;this.src='/images/textoratech2-logo.png';" style="height:36px;width:auto;max-width:200px;object-fit:contain;display:block;">
+                <h1 class="page-title-large" style="margin: 0;">Payroll &amp; Tax</h1>
             </div>
             
-                        <a href="/payroll/my-profile" class="premium-header-profile" style="display: flex; align-items: center; gap: 16px; text-decoration: none; background: linear-gradient(145deg, #ffffff, #f8fafc); padding: 8px 24px 8px 8px; border-radius: 50px; border: 1px solid rgba(226, 232, 240, 0.8); box-shadow: 0 4px 15px rgba(0,0,0,0.03); transition: all 0.3s ease;">
-                <div style="width: 48px; height: 48px; border-radius: 50%; background: linear-gradient(135deg, #eff6ff 0%, #dbeafe 100%); display: flex; align-items: center; justify-content: center; color: #3b82f6; font-size: 1.2rem; flex-shrink: 0; border: 2px solid #ffffff; box-shadow: 0 2px 5px rgba(59, 130, 246, 0.15);">
+            <a href="/payroll/my-profile" class="premium-header-profile" style="display: flex; align-items: center; gap: 16px; text-decoration: none; background: #ffffff; padding: 8px 24px 8px 8px; border-radius: 50px; border: 1px solid #e2e8f0; box-shadow: 0 4px 15px rgba(0,0,0,0.03); transition: all 0.3s ease;">
+                <div style="width: 44px; height: 44px; border-radius: 50%; background: #eff6ff; display: flex; align-items: center; justify-content: center; color: #2563eb; font-size: 1.1rem; flex-shrink: 0; border: 1.5px solid #dbeafe;">
                     <i class="fa-solid fa-user-tie"></i>
                 </div>
                 <div style="display: flex; flex-direction: column; gap: 2px;">
-                    <span style="font-size: 0.95rem; font-weight: 700; color: #0f172a; margin: 0; line-height: 1.2;" th:text="${user != null ? user.fullName : 'Rohit Sharma'}">Rohit Sharma</span>
+                    <span style="font-size: 0.95rem; font-weight: 700; color: #0f172a; margin: 0; line-height: 1.2;" th:text="${user != null ? user.fullName : 'Aaditya'}">Aaditya</span>
                     <div style="display: flex; gap: 8px; align-items: center;">
-                        <span style="font-size: 0.75rem; font-weight: 600; color: #64748b; margin: 0; line-height: 1.2;" th:text="${profile != null && profile.designation != null ? profile.designation : 'Trainee-Tester'}">Trainee-Tester</span>
-                        <span style="font-size: 0.75rem; font-weight: 600; color: #94a3b8; margin: 0; line-height: 1.2; border-left: 1px solid #cbd5e1; padding-left: 8px;"><i class="fa-regular fa-calendar-check" style="color: #10b981; margin-right: 4px;"></i>Joined <span th:text="${profile != null && profile.joiningDate != null ? #temporals.format(profile.joiningDate, 'yyyy-MM-dd') : '2026-05-07'}">2026-05-07</span></span>
+                        <span style="font-size: 0.75rem; font-weight: 600; color: #64748b; margin: 0; line-height: 1.2;" th:text="${profile != null && profile.designation != null ? profile.designation : 'Team Lead / Manager'}">Team Lead / Manager</span>
+                        <span style="font-size: 0.75rem; font-weight: 600; color: #94a3b8; margin: 0; line-height: 1.2; border-left: 1px solid #cbd5e1; padding-left: 8px;">
+                            <i class="fa-regular fa-calendar-check" style="color: #10b981; margin-right: 4px;"></i>Joined <span th:text="${profile != null && profile.joiningDate != null ? #temporals.format(profile.joiningDate, 'yyyy-MM-dd') : '2026-11-14'}">2026-11-14</span>
+                        </span>
                     </div>
                 </div>
             </a>
@@ -192,95 +330,111 @@
 
         <div class="payroll-items-grid">
             
-            <!-- Payslip -->
+            <!-- 1. Payslip -->
             <div class="payroll-item">
                 <div class="item-header">
-                    <i class="fa-regular fa-file-lines item-icon"></i>
+                    <div class="item-icon-box"><i class="fa-regular fa-file-lines"></i></div>
                     <div class="item-title">Payslip</div>
                 </div>
                 <div class="item-selects">
-                    <select class="item-select">
-                        <option>Year</option>
-                        <option>2026</option>
+                    <select id="payslip-year" class="item-select">
+                        <option value="2026" selected>2026</option>
+                        <option value="2025">2025</option>
+                        <option value="2024">2024</option>
                     </select>
-                    <select class="item-select">
-                        <option>Month</option>
-                        <option>May</option>
+                    <select id="payslip-month" class="item-select">
+                        <option value="November" selected>November</option>
+                        <option value="October">October</option>
+                        <option value="September">September</option>
+                        <option value="August">August</option>
+                        <option value="July">July</option>
+                        <option value="June">June</option>
+                        <option value="May">May</option>
+                        <option value="April">April</option>
+                        <option value="March">March</option>
+                        <option value="February">February</option>
+                        <option value="January">January</option>
                     </select>
                 </div>
                 <div class="item-actions">
-                    <button class="action-btn-blue">Download Slip</button>
-                    <button class="action-btn-eye"><i class="fa-solid fa-eye"></i></button>
+                    <button class="action-btn-blue" onclick="downloadPayslip()"><i class="fa-solid fa-download"></i> Download Slip</button>
+                    <button class="action-btn-eye" title="View Payslip Breakdown" onclick="viewPayslip()"><i class="fa-solid fa-eye"></i></button>
                 </div>
             </div>
             
-            <!-- Tax Computation -->
+            <!-- 2. Tax Computation -->
             <div class="payroll-item">
                 <div class="item-header">
-                    <i class="fa-solid fa-calculator item-icon"></i>
+                    <div class="item-icon-box"><i class="fa-solid fa-calculator"></i></div>
                     <div class="item-title">Tax Computation</div>
                 </div>
                 <div class="item-selects">
-                    <select class="item-select">
-                        <option>Year</option>
-                        <option>2026</option>
+                    <select id="tax-year" class="item-select">
+                        <option value="2026" selected>FY 2026-27</option>
+                        <option value="2025">FY 2025-26</option>
                     </select>
-                    <select class="item-select">
-                        <option>Month</option>
-                        <option>May</option>
+                    <select id="tax-regime" class="item-select">
+                        <option value="NEW" selected>New Regime (115BAC)</option>
+                        <option value="OLD">Old Regime</option>
                     </select>
                 </div>
                 <div class="item-actions">
-                    <button class="action-btn-blue">Download Report</button>
-                    <button class="action-btn-eye"><i class="fa-solid fa-eye"></i></button>
+                    <button class="action-btn-blue" onclick="downloadTaxReport()"><i class="fa-solid fa-download"></i> Download Report</button>
+                    <button class="action-btn-eye" title="View Tax Worksheet" onclick="viewTaxWorksheet()"><i class="fa-solid fa-eye"></i></button>
                 </div>
             </div>
             
-            <!-- PF Contribution -->
+            <!-- 3. PF Contribution -->
             <div class="payroll-item">
                 <div class="item-header">
-                    <i class="fa-solid fa-shield-halved item-icon"></i>
+                    <div class="item-icon-box"><i class="fa-solid fa-shield-halved"></i></div>
                     <div class="item-title">PF Contribution</div>
                 </div>
                 <div class="item-selects">
-                    <select class="item-select">
-                        <option>Select Year</option>
-                        <option>2026</option>
+                    <select id="pf-year" class="item-select">
+                        <option value="2026" selected>Select Year: 2026</option>
+                        <option value="2025">Select Year: 2025</option>
                     </select>
                 </div>
                 <div class="item-actions">
-                    <a href="/payroll/pf-contribution" class="action-btn-blue">Transaction History</a>
-                    <button class="action-btn-eye"><i class="fa-solid fa-eye"></i></button>
+                    <a href="/payroll/pf-contribution" class="action-btn-blue"><i class="fa-solid fa-clock-rotate-left"></i> Transaction History</a>
+                    <button class="action-btn-eye" title="View PF Ledger" onclick="viewPfLedger()"><i class="fa-solid fa-eye"></i></button>
                 </div>
             </div>
             
-            <!-- Compensation -->
+            <!-- 4. Compensation -->
             <div class="payroll-item">
                 <div class="item-header">
-                    <i class="fa-solid fa-briefcase item-icon"></i>
+                    <div class="item-icon-box"><i class="fa-solid fa-briefcase"></i></div>
                     <div class="item-title">Compensation</div>
                 </div>
                 <div class="item-selects">
-                    <select class="item-select">
-                        <option>Current</option>
-                        <option>Previous</option>
+                    <select id="comp-structure" class="item-select">
+                        <option value="current" selected>Current Structure (FY 2026-27)</option>
+                        <option value="previous">Previous (FY 2025-26)</option>
                     </select>
                 </div>
                 <div class="item-actions">
-                    <button class="action-btn-blue">View Details</button>
-                    <button class="action-btn-eye"><i class="fa-solid fa-eye"></i></button>
+                    <button class="action-btn-blue" onclick="viewCompensation()"><i class="fa-solid fa-list-check"></i> View Details</button>
+                    <button class="action-btn-eye" title="Download CTC Annexure" onclick="downloadCompensation()"><i class="fa-solid fa-download"></i></button>
                 </div>
             </div>
             
-            <!-- Form 16 -->
+            <!-- 5. Form 16 -->
             <div class="payroll-item">
                 <div class="item-header">
-                    <i class="fa-regular fa-file-lines item-icon"></i>
+                    <div class="item-icon-box"><i class="fa-regular fa-file-pdf"></i></div>
                     <div class="item-title">Form 16</div>
                 </div>
+                <div class="item-selects">
+                    <select id="form16-year" class="item-select">
+                        <option value="2026" selected>AY 2026-27 (FY 2025-26)</option>
+                        <option value="2025">AY 2025-26 (FY 2024-25)</option>
+                    </select>
+                </div>
                 <div class="item-actions">
-                    <button class="action-btn-blue">Download Form 16</button>
-                    <button class="action-btn-eye"><i class="fa-solid fa-eye"></i></button>
+                    <button class="action-btn-blue" onclick="downloadForm16()"><i class="fa-solid fa-download"></i> Download Form 16</button>
+                    <button class="action-btn-eye" title="View Form 16 Details" onclick="viewForm16()"><i class="fa-solid fa-eye"></i></button>
                 </div>
             </div>
 
@@ -288,6 +442,332 @@
 
     </main>
 </div>
+
+<!-- ================= MODALS ================= -->
+
+<!-- 1. Payslip Modal -->
+<div id="modal-payslip" class="custom-modal-backdrop">
+    <div class="custom-modal-content">
+        <div class="modal-header-styled">
+            <div class="modal-title-styled"><i class="fa-regular fa-file-lines text-primary"></i> <span id="payslip-modal-title">Official Payslip Preview</span></div>
+            <button class="modal-close-btn" onclick="closeModal('modal-payslip')">&times;</button>
+        </div>
+        <div class="modal-body-styled">
+            <div style="display: flex; justify-content: space-between; margin-bottom: 16px; padding: 12px; background: #f8fafc; border-radius: 10px;">
+                <div><strong>Employee:</strong> <span id="ps-emp-name">--</span> (<span id="ps-emp-id">--</span>)</div>
+                <div><span class="badge-soft badge-success" id="ps-status">Processed</span></div>
+            </div>
+            <table class="data-table-simple">
+                <thead>
+                    <tr><th>Earnings Component</th><th class="numeric">Amount</th><th>Deduction Component</th><th class="numeric">Amount</th></tr>
+                </thead>
+                <tbody>
+                    <tr><td>Basic Salary</td><td class="numeric" id="ps-basic">--</td><td>Provident Fund (EPF)</td><td class="numeric" id="ps-epf">--</td></tr>
+                    <tr><td>HRA</td><td class="numeric" id="ps-hra">--</td><td>Professional Tax (PT)</td><td class="numeric" id="ps-pt">--</td></tr>
+                    <tr><td>Special Allowance</td><td class="numeric" id="ps-special">--</td><td>TDS / Income Tax</td><td class="numeric" id="ps-tds">--</td></tr>
+                    <tr style="font-weight: 700; background: #f8fafc;">
+                        <td>Total Gross</td><td class="numeric" id="ps-gross">--</td><td>Total Deductions</td><td class="numeric" id="ps-deductions">--</td>
+                    </tr>
+                </tbody>
+            </table>
+            <div style="display: flex; justify-content: space-between; align-items: center; padding: 16px; background: #eff6ff; border-radius: 12px; margin-top: 16px;">
+                <div>
+                    <div style="font-size: 13px; color: #64748b; font-weight: 600;">NET TAKE-HOME SALARY</div>
+                    <div style="font-size: 22px; font-weight: 800; color: #2563eb;" id="ps-net">--</div>
+                </div>
+                <div style="text-align: right;">
+                    <div style="font-size: 12px; color: #64748b;">Disbursed On</div>
+                    <div style="font-size: 14px; font-weight: 600; color: #0f172a;" id="ps-date">--</div>
+                </div>
+            </div>
+        </div>
+        <div class="modal-footer-styled">
+            <button class="action-btn-eye" onclick="closeModal('modal-payslip')">Close</button>
+            <button class="action-btn-blue" onclick="downloadPayslip()"><i class="fa-solid fa-download"></i> Download PDF</button>
+        </div>
+    </div>
+</div>
+
+<!-- 2. Tax Computation Modal -->
+<div id="modal-tax" class="custom-modal-backdrop">
+    <div class="custom-modal-content">
+        <div class="modal-header-styled">
+            <div class="modal-title-styled"><i class="fa-solid fa-calculator text-primary"></i> Tax Computation Statement</div>
+            <button class="modal-close-btn" onclick="closeModal('modal-tax')">&times;</button>
+        </div>
+        <div class="modal-body-styled">
+            <div style="margin-bottom: 12px;"><span class="badge-soft badge-blue" id="tax-regime-badge">New Tax Regime (u/s 115BAC)</span></div>
+            <table class="data-table-simple">
+                <thead><tr><th>Particulars</th><th class="numeric">Amount (INR)</th></tr></thead>
+                <tbody>
+                    <tr><td>Gross Annual Emoluments</td><td class="numeric" id="tax-gross">--</td></tr>
+                    <tr><td>Less: Standard Deduction u/s 16(ia)</td><td class="numeric" id="tax-std">--</td></tr>
+                    <tr style="font-weight: 700; background: #f8fafc;"><td>Net Taxable Income</td><td class="numeric" id="tax-income">--</td></tr>
+                    <tr><td>Tax on Total Income</td><td class="numeric" id="tax-base">--</td></tr>
+                    <tr><td>Add: Health &amp; Education Cess (4%)</td><td class="numeric" id="tax-cess">--</td></tr>
+                    <tr style="font-weight: 800; background: #eff6ff; color: #2563eb;"><td>Total Annual Tax Payable</td><td class="numeric" id="tax-net">--</td></tr>
+                    <tr style="font-weight: 700;"><td>Monthly TDS Deducted</td><td class="numeric" id="tax-monthly">--</td></tr>
+                </tbody>
+            </table>
+        </div>
+        <div class="modal-footer-styled">
+            <button class="action-btn-eye" onclick="closeModal('modal-tax')">Close</button>
+            <button class="action-btn-blue" onclick="downloadTaxReport()"><i class="fa-solid fa-download"></i> Download Statement PDF</button>
+        </div>
+    </div>
+</div>
+
+<!-- 3. PF Modal -->
+<div id="modal-pf" class="custom-modal-backdrop">
+    <div class="custom-modal-content">
+        <div class="modal-header-styled">
+            <div class="modal-title-styled"><i class="fa-solid fa-shield-halved text-primary"></i> Employees' Provident Fund Summary</div>
+            <button class="modal-close-btn" onclick="closeModal('modal-pf')">&times;</button>
+        </div>
+        <div class="modal-body-styled">
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 16px;">
+                <div style="padding: 12px; background: #f8fafc; border-radius: 8px;"><strong>UAN:</strong> <span id="pf-uan">--</span></div>
+                <div style="padding: 12px; background: #f8fafc; border-radius: 8px;"><strong>Member ID:</strong> <span id="pf-mem-id">--</span></div>
+            </div>
+            <table class="data-table-simple">
+                <thead><tr><th>Contribution Type</th><th class="numeric">Monthly (INR)</th><th class="numeric">Annual (INR)</th></tr></thead>
+                <tbody>
+                    <tr><td>Employee EPF Contribution (12%)</td><td class="numeric" id="pf-emp-m">₹ 1,800.00</td><td class="numeric" id="pf-emp-a">₹ 21,600.00</td></tr>
+                    <tr><td>Employer EPF Share (3.67%)</td><td class="numeric" id="pf-er-m">₹ 550.00</td><td class="numeric" id="pf-er-a">₹ 6,600.00</td></tr>
+                    <tr><td>Employer EPS Pension (8.33%)</td><td class="numeric" id="pf-eps-m">₹ 1,250.00</td><td class="numeric" id="pf-eps-a">₹ 15,000.00</td></tr>
+                    <tr style="font-weight: 800; background: #eff6ff; color: #2563eb;"><td>Cumulative PF Balance</td><td colspan="2" class="numeric" id="pf-total">₹ 86,400.00</td></tr>
+                </tbody>
+            </table>
+        </div>
+        <div class="modal-footer-styled">
+            <button class="action-btn-eye" onclick="closeModal('modal-pf')">Close</button>
+            <button class="action-btn-blue" onclick="downloadPfStatement()"><i class="fa-solid fa-download"></i> Download Passbook</button>
+        </div>
+    </div>
+</div>
+
+<!-- 4. Compensation Modal -->
+<div id="modal-comp" class="custom-modal-backdrop">
+    <div class="custom-modal-content">
+        <div class="modal-header-styled">
+            <div class="modal-title-styled"><i class="fa-solid fa-briefcase text-primary"></i> CTC &amp; Compensation Breakdown</div>
+            <button class="modal-close-btn" onclick="closeModal('modal-comp')">&times;</button>
+        </div>
+        <div class="modal-body-styled">
+            <table class="data-table-simple">
+                <thead><tr><th>Salary Component</th><th class="numeric">Monthly</th><th class="numeric">Annual</th></tr></thead>
+                <tbody>
+                    <tr><td>Basic Salary (50%)</td><td class="numeric" id="cmp-basic-m">--</td><td class="numeric" id="cmp-basic-a">--</td></tr>
+                    <tr><td>House Rent Allowance (25%)</td><td class="numeric" id="cmp-hra-m">--</td><td class="numeric" id="cmp-hra-a">--</td></tr>
+                    <tr><td>Special Allowance (25%)</td><td class="numeric" id="cmp-sp-m">--</td><td class="numeric" id="cmp-sp-a">--</td></tr>
+                    <tr style="font-weight: 700; background: #f8fafc;"><td>Gross Salary (A)</td><td class="numeric" id="cmp-gross-m">--</td><td class="numeric" id="cmp-gross-a">--</td></tr>
+                    <tr><td>Employer PF Contribution</td><td class="numeric" id="cmp-epf-m">--</td><td class="numeric" id="cmp-epf-a">--</td></tr>
+                    <tr><td>Gratuity Benefit</td><td class="numeric" id="cmp-grat-m">--</td><td class="numeric" id="cmp-grat-a">--</td></tr>
+                    <tr style="font-weight: 800; background: #eff6ff; color: #2563eb;"><td>Cost to Company (CTC)</td><td class="numeric" id="cmp-ctc-m">--</td><td class="numeric" id="cmp-ctc-a">--</td></tr>
+                </tbody>
+            </table>
+        </div>
+        <div class="modal-footer-styled">
+            <button class="action-btn-eye" onclick="closeModal('modal-comp')">Close</button>
+            <button class="action-btn-blue" onclick="downloadCompensation()"><i class="fa-solid fa-download"></i> Download Annexure PDF</button>
+        </div>
+    </div>
+</div>
+
+<!-- 5. Form 16 Modal -->
+<div id="modal-form16" class="custom-modal-backdrop">
+    <div class="custom-modal-content">
+        <div class="modal-header-styled">
+            <div class="modal-title-styled"><i class="fa-regular fa-file-pdf text-primary"></i> Form 16 Certificate Summary</div>
+            <button class="modal-close-btn" onclick="closeModal('modal-form16')">&times;</button>
+        </div>
+        <div class="modal-body-styled">
+            <table class="data-table-simple">
+                <tbody>
+                    <tr><td><strong>Assessment Year</strong></td><td class="numeric" id="f16-ay">AY 2026-27</td></tr>
+                    <tr><td><strong>Financial Year</strong></td><td class="numeric" id="f16-fy">FY 2025-26</td></tr>
+                    <tr><td><strong>Employer Name</strong></td><td class="numeric" id="f16-employer">Textora Technology Pvt. Ltd.</td></tr>
+                    <tr><td><strong>Employer TAN</strong></td><td class="numeric" id="f16-tan">BLRT12345F</td></tr>
+                    <tr><td><strong>Total Tax Deducted</strong></td><td class="numeric" id="f16-tax">₹ 50,000.00</td></tr>
+                    <tr><td><strong>Total Tax Deposited to Central Govt.</strong></td><td class="numeric" id="f16-deposited">₹ 50,000.00</td></tr>
+                    <tr style="background: #f8fafc;"><td><strong>Status</strong></td><td class="numeric"><span class="badge-soft badge-success">Digitally Verified &amp; Signed</span></td></tr>
+                </tbody>
+            </table>
+        </div>
+        <div class="modal-footer-styled">
+            <button class="action-btn-eye" onclick="closeModal('modal-form16')">Close</button>
+            <button class="action-btn-blue" onclick="downloadForm16()"><i class="fa-solid fa-download"></i> Download Form 16 (Part A &amp; B)</button>
+        </div>
+    </div>
+</div>
+
+<script>
+    function fmtCurrency(val) {
+        return '₹ ' + Number(val || 0).toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    }
+
+    function openModal(id) {
+        document.getElementById(id).style.display = 'flex';
+    }
+
+    function closeModal(id) {
+        document.getElementById(id).style.display = 'none';
+    }
+
+    // Close on backdrop click
+    window.onclick = function(e) {
+        if (e.target.classList.contains('custom-modal-backdrop')) {
+            e.target.style.display = 'none';
+        }
+    }
+
+    /* ─── 1. PAYSLIP ACTIONS ─────────────────────────────────────── */
+    function downloadPayslip() {
+        const year = document.getElementById('payslip-year').value;
+        const month = document.getElementById('payslip-month').value;
+        window.location.href = `/payroll/payslip/download?year=${year}&month=${month}`;
+    }
+
+    function viewPayslip() {
+        const year = document.getElementById('payslip-year').value;
+        const month = document.getElementById('payslip-month').value;
+        
+        fetch(`/payroll/payslip/preview?year=${year}&month=${month}`)
+            .then(res => res.json())
+            .then(data => {
+                document.getElementById('payslip-modal-title').innerText = `Official Payslip - ${data.month} ${data.year}`;
+                document.getElementById('ps-emp-name').innerText = data.employeeName || 'Employee';
+                document.getElementById('ps-emp-id').innerText = data.employeeId || 'EMP';
+                document.getElementById('ps-status').innerText = data.status || 'Processed';
+                document.getElementById('ps-basic').innerText = fmtCurrency(data.basic);
+                document.getElementById('ps-hra').innerText = fmtCurrency(data.hra);
+                document.getElementById('ps-special').innerText = fmtCurrency(data.special);
+                document.getElementById('ps-gross').innerText = fmtCurrency(data.gross);
+                document.getElementById('ps-epf').innerText = fmtCurrency(data.epf);
+                document.getElementById('ps-pt').innerText = fmtCurrency(data.pt);
+                document.getElementById('ps-tds').innerText = fmtCurrency(data.tds);
+                document.getElementById('ps-deductions').innerText = fmtCurrency(data.totalDeductions);
+                document.getElementById('ps-net').innerText = fmtCurrency(data.netPay);
+                document.getElementById('ps-date').innerText = data.paymentDate || 'End of Month';
+                openModal('modal-payslip');
+            })
+            .catch(err => {
+                console.error(err);
+                alert('Could not load payslip preview.');
+            });
+    }
+
+    /* ─── 2. TAX COMPUTATION ACTIONS ────────────────────────────── */
+    function downloadTaxReport() {
+        const year = document.getElementById('tax-year').value;
+        window.location.href = `/payroll/tax-computation/download?year=${year}`;
+    }
+
+    function viewTaxWorksheet() {
+        const year = document.getElementById('tax-year').value;
+        fetch(`/payroll/tax-computation/preview?year=${year}`)
+            .then(res => res.json())
+            .then(data => {
+                document.getElementById('tax-regime-badge').innerText = data.regime || 'New Tax Regime (u/s 115BAC)';
+                document.getElementById('tax-gross').innerText = fmtCurrency(data.grossSalary);
+                document.getElementById('tax-std').innerText = fmtCurrency(data.stdDeduction);
+                document.getElementById('tax-income').innerText = fmtCurrency(data.taxableIncome);
+                document.getElementById('tax-base').innerText = fmtCurrency(data.taxPayable);
+                document.getElementById('tax-cess').innerText = fmtCurrency(data.cess);
+                document.getElementById('tax-net').innerText = fmtCurrency(data.netTax);
+                document.getElementById('tax-monthly').innerText = fmtCurrency(data.monthlyTds);
+                openModal('modal-tax');
+            })
+            .catch(err => {
+                console.error(err);
+                alert('Could not load tax worksheet.');
+            });
+    }
+
+    /* ─── 3. PF ACTIONS ─────────────────────────────────────────── */
+    function downloadPfStatement() {
+        const year = document.getElementById('pf-year').value;
+        window.location.href = `/payroll/pf/download?year=${year}`;
+    }
+
+    function viewPfLedger() {
+        const year = document.getElementById('pf-year').value;
+        fetch(`/payroll/pf/preview?year=${year}`)
+            .then(res => res.json())
+            .then(data => {
+                document.getElementById('pf-uan').innerText = data.uan || '101234567890';
+                document.getElementById('pf-mem-id').innerText = data.pfNumber || 'KN/BNG/0012345';
+                document.getElementById('pf-emp-m').innerText = fmtCurrency(data.monthlyEmployeeShare);
+                document.getElementById('pf-emp-a').innerText = fmtCurrency(data.annualEmployeeShare);
+                document.getElementById('pf-er-m').innerText = fmtCurrency(data.monthlyEmployerPf);
+                document.getElementById('pf-er-a').innerText = fmtCurrency(data.monthlyEmployerPf * 12);
+                document.getElementById('pf-eps-m').innerText = fmtCurrency(data.monthlyEmployerEps);
+                document.getElementById('pf-eps-a').innerText = fmtCurrency(data.monthlyEmployerEps * 12);
+                document.getElementById('pf-total').innerText = fmtCurrency(data.totalBalance);
+                openModal('modal-pf');
+            })
+            .catch(err => {
+                console.error(err);
+                alert('Could not load PF ledger.');
+            });
+    }
+
+    /* ─── 4. COMPENSATION ACTIONS ───────────────────────────────── */
+    function viewCompensation() {
+        fetch('/payroll/compensation/details')
+            .then(res => res.json())
+            .then(data => {
+                document.getElementById('cmp-basic-m').innerText = fmtCurrency(data.basicMonthly);
+                document.getElementById('cmp-basic-a').innerText = fmtCurrency(data.basicAnnual);
+                document.getElementById('cmp-hra-m').innerText = fmtCurrency(data.hraMonthly);
+                document.getElementById('cmp-hra-a').innerText = fmtCurrency(data.hraAnnual);
+                document.getElementById('cmp-sp-m').innerText = fmtCurrency(data.specialMonthly);
+                document.getElementById('cmp-sp-a').innerText = fmtCurrency(data.specialAnnual);
+                document.getElementById('cmp-gross-m').innerText = fmtCurrency(data.monthlyGross);
+                document.getElementById('cmp-gross-a').innerText = fmtCurrency(data.annualCtc);
+                document.getElementById('cmp-epf-m').innerText = fmtCurrency(data.epfMonthly);
+                document.getElementById('cmp-epf-a').innerText = fmtCurrency(data.epfAnnual);
+                document.getElementById('cmp-grat-m').innerText = fmtCurrency(data.gratuityMonthly);
+                document.getElementById('cmp-grat-a').innerText = fmtCurrency(data.gratuityAnnual);
+                document.getElementById('cmp-ctc-m').innerText = fmtCurrency(data.monthlyGross + data.epfMonthly + data.gratuityMonthly);
+                document.getElementById('cmp-ctc-a').innerText = fmtCurrency(data.annualCtc + data.epfAnnual + data.gratuityAnnual);
+                openModal('modal-comp');
+            })
+            .catch(err => {
+                console.error(err);
+                alert('Could not load compensation details.');
+            });
+    }
+
+    function downloadCompensation() {
+        window.location.href = '/payroll/compensation/download';
+    }
+
+    /* ─── 5. FORM 16 ACTIONS ────────────────────────────────────── */
+    function downloadForm16() {
+        const year = document.getElementById('form16-year').value;
+        window.location.href = `/payroll/form16/download?year=${year}`;
+    }
+
+    function viewForm16() {
+        const year = document.getElementById('form16-year').value;
+        fetch(`/payroll/form16/preview?year=${year}`)
+            .then(res => res.json())
+            .then(data => {
+                document.getElementById('f16-ay').innerText = data.assessmentYear;
+                document.getElementById('f16-fy').innerText = data.financialYear;
+                document.getElementById('f16-employer').innerText = data.employerName;
+                document.getElementById('f16-tan').innerText = data.employerTan;
+                document.getElementById('f16-tax').innerText = fmtCurrency(data.totalTaxDeducted);
+                document.getElementById('f16-deposited').innerText = fmtCurrency(data.totalTaxDeposited);
+                openModal('modal-form16');
+            })
+            .catch(err => {
+                console.error(err);
+                alert('Could not load Form 16 details.');
+            });
+    }
+</script>
 <script th:src="@{/js/common/sidebar.js}"></script>
 </body>
 </html>

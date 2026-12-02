@@ -17,6 +17,11 @@
         .user-item.active small { color: #bfdbfe !important; }
         .btn-back { background: rgba(255, 255, 255, 0.1); color: white; border: 1px solid rgba(255,255,255,0.3); border-radius: 4px; transition: all 0.3s; }
         .btn-back:hover { background: white; color: #1e3a8a; transform: translateX(-5px); }
+    
+        /* FontAwesome glyph protection */
+        .fa,.fas,.far,.fab,.fal,.fa-solid,.fa-regular,.fa-brands,[class^="fa-"],[class*=" fa-"]{font-family:'Font Awesome 6 Free','Font Awesome 6 Brands','FontAwesome'!important;}
+        .fas,.fa-solid{font-weight:900!important;}.far,.fa-regular{font-weight:400!important;}
+        .fab,.fa-brands{font-family:'Font Awesome 6 Brands'!important;font-weight:400!important;}
     </style>
 </head>
 <body>

@@ -122,6 +122,11 @@
 
         @media (max-width: 1200px) { .product-grid { grid-template-columns: repeat(3, 1fr); } }
         @media (max-width: 900px) { .product-grid { grid-template-columns: repeat(2, 1fr); } }
+    
+        /* FontAwesome glyph protection */
+        .fa,.fas,.far,.fab,.fal,.fa-solid,.fa-regular,.fa-brands,[class^="fa-"],[class*=" fa-"]{font-family:'Font Awesome 6 Free','Font Awesome 6 Brands','FontAwesome'!important;}
+        .fas,.fa-solid{font-weight:900!important;}.far,.fa-regular{font-weight:400!important;}
+        .fab,.fa-brands{font-family:'Font Awesome 6 Brands'!important;font-weight:400!important;}
     </style>
 </head>
 <body>
@@ -130,7 +135,7 @@
 
     <aside class="sidebar">
         <div class="sidebar-logo">
-            <img th:src="@{/images/textora-logo.png}" alt="Logo">
+            <img th:src="@{/images/Textora_Light_Background.svg}" src="/images/Textora_Light_Background.svg" alt="Textora Technology" onerror="this.onerror=null;this.src='/images/textoratech2-logo.png';" style="height:36px;width:auto;max-width:200px;object-fit:contain;display:block;">
         </div>
         <div class="sidebar-menu">
             <a th:href="@{/thanks-dashboard}" class="sidebar-link"><i class="fa-solid fa-house"></i> Dashboard</a>

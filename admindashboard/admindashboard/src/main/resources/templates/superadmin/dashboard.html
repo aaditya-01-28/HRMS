@@ -67,7 +67,12 @@
     .toast { position: fixed; bottom: 20px; right: 20px; background: #333; color: #fff; padding: 12px 24px; border-radius: 6px; font-size: 14px; transform: translateY(100px); opacity: 0; transition: all 0.3s ease; z-index: 1000;}
     .toast.show { transform: translateY(0); opacity: 1; }
     .toast.success { background: #00875a; }
-</style>
+
+        /* FontAwesome glyph protection */
+        .fa,.fas,.far,.fab,.fal,.fa-solid,.fa-regular,.fa-brands,[class^="fa-"],[class*=" fa-"]{font-family:'Font Awesome 6 Free','Font Awesome 6 Brands','FontAwesome'!important;}
+        .fas,.fa-solid{font-weight:900!important;}.far,.fa-regular{font-weight:400!important;}
+        .fab,.fa-brands{font-family:'Font Awesome 6 Brands'!important;font-weight:400!important;}
+    </style>
 </head>
 <body>
 
@@ -3280,7 +3285,6 @@
                         localStorage.setItem('hrms_superadmin_subtab_emp', subTab);
                     }
                 }
-                }
 
                 // 1. Employee Directory
                 function filterEmployeeDirectory() {
@@ -3550,7 +3554,6 @@
                     } catch (e) {
                         showToast('Request rejected for ' + name);
                     }
-                }
                 }
 
                 // ==========================================

@@ -3,446 +3,780 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Textora Technology | Employee Login</title>
+    <title>Textora Technology | Enterprise HRMS Portal</title>
     <link rel="icon" type="image/png" href="/images/textoratech2-logo.png">
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
-    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <style>
-        * {
+        :root {
+            --font-family: 'Plus Jakarta Sans', system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            --brand-green: #0bae43;
+            --brand-green-hover: #099b3a;
+            --brand-green-light: rgba(11, 174, 67, 0.12);
+            --dark-bg: #090d16;
+            --dark-surface: #0f1523;
+            --dark-border: rgba(255, 255, 255, 0.08);
+            --card-bg: #ffffff;
+            --text-dark: #0f172a;
+            --text-muted: #64748b;
+            --text-light: #94a3b8;
+            --border-light: #e2e8f0;
+            --focus-ring: rgba(11, 174, 67, 0.25);
+        }
+
+        *, *::before, *::after {
             box-sizing: border-box;
-            border-radius: 0 !important;
-        }
-
-        body, button, input, select, textarea, h1, h2, h3, h4, h5, h6, p, label, th, td {
-            font-family: Arial, sans-serif;
-        }
-
-        span:not([class*="fa-"]), a:not([class*="fa-"]) {
-            font-family: Arial, sans-serif;
-        }
-
-        /* Protect FontAwesome webfont icons from Arial overrides */
-        .fa, .fas, .far, .fab, .fa-solid, .fa-regular, .fa-brands, [class^="fa-"], [class*=" fa-"] {
-            font-family: 'Font Awesome 6 Free' !important;
-            font-weight: 900;
-        }
-        .far, .fa-regular {
-            font-family: 'Font Awesome 6 Free' !important;
-            font-weight: 400;
-        }
-        .fab, .fa-brands {
-            font-family: 'Font Awesome 6 Brands' !important;
-            font-weight: 400;
+            margin: 0;
+            padding: 0;
         }
 
         body {
+            font-family: var(--font-family);
             background-color: #f1f5f9;
+            color: var(--text-dark);
             min-height: 100vh;
             display: flex;
             align-items: center;
             justify-content: center;
-            margin: 0;
-            padding: 20px;
+            padding: 24px;
+            -webkit-font-smoothing: antialiased;
         }
 
-        #login-container {
+        .auth-container {
             width: 100%;
-            max-width: 1100px;
-            min-height: 620px;
-            background-color: #ffffff;
-            box-shadow: 0 20px 40px -15px rgba(15, 23, 42, 0.15), 0 0 1px 1px rgba(15, 23, 42, 0.05);
-            border: 1px solid #cbd5e1;
-            overflow: hidden;
+            max-width: 1180px;
+            min-height: 680px;
+            background: var(--card-bg);
+            border-radius: 20px;
+            box-shadow: 0 25px 50px -12px rgba(15, 23, 42, 0.12), 0 0 0 1px rgba(15, 23, 42, 0.05);
             display: flex;
+            overflow: hidden;
         }
 
-        /* LEFT HERO PANEL */
-        .left-hero {
-            flex: 1.1;
-            background: linear-gradient(145deg, rgba(10, 25, 47, 0.94) 0%, rgba(15, 52, 96, 0.92) 100%),
-                        url('/images/Reception.png') center center/cover no-repeat;
+        /* ─── LEFT SHOWCASE PANEL ─── */
+        .showcase-panel {
+            flex: 1.15;
+            background: 
+                radial-gradient(circle at 12% 18%, rgba(11, 174, 67, 0.18) 0%, transparent 45%),
+                radial-gradient(circle at 88% 82%, rgba(37, 99, 235, 0.14) 0%, transparent 50%),
+                radial-gradient(rgba(255, 255, 255, 0.06) 1px, transparent 1px),
+                var(--dark-bg);
+            background-size: 100% 100%, 100% 100%, 28px 28px, 100% 100%;
             color: #ffffff;
+            padding: 56px 48px;
             display: flex;
             flex-direction: column;
             justify-content: space-between;
-            padding: 48px;
             position: relative;
         }
 
-        .left-hero-brand {
+        .showcase-top {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .showcase-brand-lockup {
             display: flex;
             align-items: center;
-            gap: 12px;
+            gap: 14px;
         }
 
-        .left-hero-brand img {
+        .showcase-logo-svg {
             height: 38px;
             width: auto;
-            object-fit: contain;
-            filter: drop-shadow(0 2px 4px rgba(0,0,0,0.3));
+            max-width: 210px;
+            filter: drop-shadow(0 2px 8px rgba(0,0,0,0.4));
         }
 
-        .left-hero-badge {
+        .showcase-badge {
             display: inline-flex;
             align-items: center;
             gap: 8px;
-            background: rgba(255, 255, 255, 0.12);
-            backdrop-filter: blur(8px);
-            border: 1px solid rgba(255, 255, 255, 0.2);
+            background: rgba(11, 174, 67, 0.15);
+            border: 1px solid rgba(11, 174, 67, 0.35);
             padding: 6px 14px;
-            font-size: 0.78rem;
-            font-weight: 600;
-            letter-spacing: 0.5px;
+            border-radius: 100px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            letter-spacing: 0.6px;
             text-transform: uppercase;
-            color: #93c5fd;
-            margin-bottom: 24px;
+            color: #4ade80;
             width: fit-content;
         }
 
-        .left-hero-content h1 {
+        .showcase-badge svg {
+            width: 14px;
+            height: 14px;
+        }
+
+        .showcase-headline {
             font-size: 2.1rem;
-            font-weight: 700;
+            font-weight: 800;
             line-height: 1.25;
-            color: #ffffff;
-            margin-bottom: 16px;
+            letter-spacing: -0.025em;
+            color: #f8fafc;
+            margin-top: 10px;
         }
 
-        .left-hero-content p {
+        .showcase-headline span {
+            background: linear-gradient(135deg, #4ade80 0%, #22c55e 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .showcase-sub {
             font-size: 0.95rem;
-            color: #cbd5e1;
+            color: #94a3b8;
             line-height: 1.6;
-            margin-bottom: 32px;
-            max-width: 440px;
+            margin-top: 6px;
         }
 
-        .hero-features {
+        .showcase-features {
             display: flex;
             flex-direction: column;
-            gap: 14px;
+            gap: 16px;
+            margin-top: 32px;
         }
 
-        .feature-item {
+        .feature-card {
             display: flex;
-            align-items: center;
-            gap: 14px;
+            align-items: flex-start;
+            gap: 16px;
+            background: rgba(255, 255, 255, 0.035);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 12px;
+            padding: 16px 20px;
+            backdrop-filter: blur(8px);
+            transition: transform 0.2s, background 0.2s, border-color 0.2s;
+        }
+
+        .feature-card:hover {
             background: rgba(255, 255, 255, 0.06);
-            border: 1px solid rgba(255, 255, 255, 0.1);
-            padding: 12px 16px;
-            transition: background 0.2s;
+            border-color: rgba(11, 174, 67, 0.4);
+            transform: translateX(4px);
         }
 
-        .feature-item:hover {
-            background: rgba(255, 255, 255, 0.12);
-        }
-
-        .feature-icon {
-            width: 36px;
-            height: 36px;
-            background: #2563eb;
-            color: #ffffff;
+        .feature-icon-wrap {
+            width: 40px;
+            height: 40px;
+            border-radius: 10px;
+            background: rgba(11, 174, 67, 0.16);
+            border: 1px solid rgba(11, 174, 67, 0.3);
+            color: #4ade80;
             display: flex;
             align-items: center;
             justify-content: center;
-            font-size: 15px;
             flex-shrink: 0;
         }
 
-        .feature-text {
-            display: flex;
-            flex-direction: column;
+        .feature-icon-wrap svg {
+            width: 20px;
+            height: 20px;
         }
 
-        .feature-title {
-            font-size: 0.88rem;
+        .feature-info h4 {
+            font-size: 0.92rem;
             font-weight: 700;
-            color: #ffffff;
+            color: #f1f5f9;
+            margin-bottom: 3px;
         }
 
-        .feature-desc {
-            font-size: 0.76rem;
+        .feature-info p {
+            font-size: 0.82rem;
             color: #94a3b8;
+            line-height: 1.45;
         }
 
-        .left-hero-footer {
+        .showcase-footer {
+            border-top: 1px solid var(--dark-border);
             padding-top: 24px;
-            border-top: 1px solid rgba(255, 255, 255, 0.15);
-            font-size: 0.78rem;
-            color: #94a3b8;
             display: flex;
             align-items: center;
             justify-content: space-between;
-        }
-
-        /* RIGHT FORM PANEL */
-        .right-side {
-            flex: 1;
-            padding: 48px;
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-            background-color: #ffffff;
-        }
-
-        .form-header {
-            text-align: center;
-            margin-bottom: 28px;
-        }
-
-        .form-header img {
-            height: 48px;
-            max-width: 240px;
-            width: auto;
-            object-fit: contain;
-            margin-bottom: 12px;
-        }
-
-        .form-header h2 {
-            font-size: 1.45rem;
-            font-weight: 700;
-            color: #0f172a;
-            margin: 0 0 6px 0;
-        }
-
-        .form-header p {
-            font-size: 0.85rem;
-            color: #64748b;
-            margin: 0;
-        }
-
-        .input-group-text {
-            background-color: #f8fafc;
-            border: 1px solid #cbd5e1;
-            border-right: none;
-            color: #64748b;
-            font-size: 14px;
-            padding: 10px 14px;
-        }
-
-        .form-control {
-            border: 1px solid #cbd5e1;
-            background-color: #ffffff;
-            color: #0f172a;
-            font-size: 0.9rem;
-            padding: 10px 14px;
-            transition: all 0.2s ease;
-        }
-
-        .form-control:focus {
-            border-color: #1e3a8a;
-            box-shadow: none;
-            background-color: #ffffff;
-        }
-
-        .form-control::placeholder {
-            color: #94a3b8 !important;
-            font-size: 0.85rem;
-            letter-spacing: normal;
-        }
-
-        .btn-toggle-password {
-            background-color: #f8fafc;
-            border: 1px solid #cbd5e1;
-            border-left: none;
-            color: #64748b;
-            padding: 10px 14px;
-            cursor: pointer;
-        }
-
-        .btn-toggle-password:hover {
-            color: #0f172a;
-            background-color: #f1f5f9;
-        }
-
-        .login-btn {
-            background-color: #0f172a;
-            color: #ffffff;
-            font-size: 0.95rem;
-            font-weight: 700;
-            padding: 12px 24px;
-            border: none;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 10px;
-            transition: all 0.2s ease;
-            cursor: pointer;
-            width: 100%;
-        }
-
-        .login-btn:hover {
-            background-color: #1e3a8a;
-            color: #ffffff;
-            transform: translateY(-1px);
-        }
-
-        .form-footer {
-            text-align: center;
-            margin-top: 32px;
-            padding-top: 20px;
-            border-top: 1px solid #f1f5f9;
             font-size: 0.8rem;
             color: #64748b;
         }
 
-        .form-footer a {
-            color: #1e3a8a;
+        .status-indicator {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            color: #cbd5e1;
+            font-weight: 500;
+        }
+
+        .status-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background-color: #22c55e;
+            box-shadow: 0 0 10px #22c55e;
+            animation: pulseDot 2s infinite ease-in-out;
+        }
+
+        @keyframes pulseDot {
+            0%, 100% { opacity: 1; transform: scale(1); }
+            50% { opacity: 0.6; transform: scale(1.15); }
+        }
+
+        .compliance-pill {
+            color: #94a3b8;
+            font-weight: 600;
+            letter-spacing: 0.4px;
+            font-size: 0.74rem;
+        }
+
+        /* ─── RIGHT AUTH PANEL ─── */
+        .auth-panel {
+            flex: 1;
+            padding: 56px 48px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            background: #ffffff;
+        }
+
+        .auth-header {
+            margin-bottom: 32px;
+        }
+
+        .brand-logo-wrap {
+            display: inline-block;
+            margin-bottom: 24px;
+            text-decoration: none;
+        }
+
+        .brand-logo-svg {
+            height: 44px;
+            width: auto;
+            max-width: 240px;
+            display: block;
+        }
+
+        .auth-title {
+            font-size: 1.65rem;
+            font-weight: 800;
+            color: var(--text-dark);
+            letter-spacing: -0.02em;
+            margin-bottom: 6px;
+        }
+
+        .auth-desc {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            line-height: 1.5;
+        }
+
+        /* ─── FORM CONTROLS ─── */
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-label {
+            display: block;
+            font-size: 0.84rem;
+            font-weight: 600;
+            color: #334155;
+            margin-bottom: 6px;
+        }
+
+        .input-wrap {
+            position: relative;
+            display: flex;
+            align-items: center;
+        }
+
+        .input-icon {
+            position: absolute;
+            left: 14px;
+            width: 18px;
+            height: 18px;
+            color: #94a3b8;
+            pointer-events: none;
+            transition: color 0.15s ease;
+        }
+
+        .form-input {
+            width: 100%;
+            height: 48px;
+            padding: 10px 14px 10px 42px;
+            font-family: inherit;
+            font-size: 0.92rem;
+            font-weight: 500;
+            color: #0f172a;
+            background: #f8fafc;
+            border: 1.5px solid var(--border-light);
+            border-radius: 10px;
+            outline: none;
+            transition: all 0.2s ease;
+        }
+
+        .form-input::placeholder {
+            color: #94a3b8;
+            font-weight: 400;
+        }
+
+        .form-input:focus {
+            background: #ffffff;
+            border-color: var(--brand-green);
+            box-shadow: 0 0 0 4px var(--focus-ring);
+        }
+
+        .form-input:focus + .input-icon,
+        .input-wrap:focus-within .input-icon {
+            color: var(--brand-green);
+        }
+
+        .toggle-password-btn {
+            position: absolute;
+            right: 12px;
+            background: none;
+            border: none;
+            padding: 6px;
+            color: #94a3b8;
+            cursor: pointer;
+            border-radius: 6px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: color 0.15s, background 0.15s;
+        }
+
+        .toggle-password-btn:hover {
+            color: #334155;
+            background: #f1f5f9;
+        }
+
+        .toggle-password-btn svg {
+            width: 18px;
+            height: 18px;
+        }
+
+        /* ─── FORM UTILITIES ─── */
+        .form-meta {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 24px;
+            font-size: 0.84rem;
+        }
+
+        .checkbox-label {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            color: #475569;
+            cursor: pointer;
+            font-weight: 500;
+            user-select: none;
+        }
+
+        .checkbox-label input[type="checkbox"] {
+            width: 16px;
+            height: 16px;
+            accent-color: var(--brand-green);
+            cursor: pointer;
+        }
+
+        .forgot-link {
+            color: #2563eb;
+            text-decoration: none;
+            font-weight: 600;
+            transition: color 0.15s;
+        }
+
+        .forgot-link:hover {
+            color: #1d4ed8;
+            text-decoration: underline;
+        }
+
+        /* ─── PRIMARY BUTTON ─── */
+        .submit-btn {
+            width: 100%;
+            height: 48px;
+            background: linear-gradient(135deg, #0bae43 0%, #099b3a 100%);
+            border: none;
+            border-radius: 10px;
+            color: #ffffff;
+            font-family: inherit;
+            font-size: 0.95rem;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            cursor: pointer;
+            box-shadow: 0 10px 20px -5px rgba(11, 174, 67, 0.35);
+            transition: all 0.2s ease;
+        }
+
+        .submit-btn:hover {
+            background: linear-gradient(135deg, #099b3a 0%, #078230 100%);
+            box-shadow: 0 14px 24px -5px rgba(11, 174, 67, 0.45);
+            transform: translateY(-1px);
+        }
+
+        .submit-btn:active {
+            transform: translateY(0);
+            box-shadow: 0 6px 12px -3px rgba(11, 174, 67, 0.3);
+        }
+
+        .submit-btn svg {
+            width: 18px;
+            height: 18px;
+            transition: transform 0.2s;
+        }
+
+        .submit-btn:hover svg {
+            transform: translateX(3px);
+        }
+
+        /* ─── FLASH ALERTS ─── */
+        .auth-alert {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 12px 16px;
+            border-radius: 10px;
+            font-size: 0.85rem;
+            font-weight: 500;
+            margin-bottom: 20px;
+        }
+
+        .auth-alert.error {
+            background: #fef2f2;
+            border: 1px solid #fecaca;
+            color: #b91c1c;
+        }
+
+        .auth-alert.success {
+            background: #f0fdf4;
+            border: 1px solid #bbf7d0;
+            color: #15803d;
+        }
+
+        .auth-alert svg {
+            width: 18px;
+            height: 18px;
+            flex-shrink: 0;
+        }
+
+        /* ─── QUICK PORTALS BAR ─── */
+        .portal-bar {
+            margin-top: 28px;
+            padding-top: 20px;
+            border-top: 1px solid var(--border-light);
+        }
+
+        .portal-bar-title {
+            font-size: 0.76rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            color: #94a3b8;
+            margin-bottom: 12px;
+        }
+
+        .portal-links {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .portal-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 6px 12px;
+            background: #f8fafc;
+            border: 1px solid var(--border-light);
+            border-radius: 8px;
+            font-size: 0.78rem;
+            font-weight: 600;
+            color: #475569;
+            text-decoration: none;
+            transition: all 0.15s ease;
+        }
+
+        .portal-pill:hover {
+            background: #f1f5f9;
+            border-color: #cbd5e1;
+            color: var(--brand-green);
+        }
+
+        .auth-footer {
+            margin-top: 24px;
+            font-size: 0.8rem;
+            color: #94a3b8;
+            text-align: center;
+        }
+
+        .auth-footer a {
+            color: var(--text-dark);
             font-weight: 600;
             text-decoration: none;
         }
 
-        .form-footer a:hover {
+        .auth-footer a:hover {
+            color: var(--brand-green);
             text-decoration: underline;
         }
 
-        /* RESPONSIVE */
-        @media (max-width: 900px) {
-            #login-container {
+        /* ─── RESPONSIVE ─── */
+        @media (max-width: 980px) {
+            .auth-container {
                 flex-direction: column;
-                max-width: 500px;
+                max-width: 520px;
                 min-height: auto;
             }
-            .left-hero {
+            .showcase-panel {
                 display: none;
             }
-            .right-side {
-                padding: 36px 24px;
+            .auth-panel {
+                padding: 40px 28px;
             }
         }
     </style>
 </head>
 <body>
 
-<div id="login-container">
-    <!-- LEFT HERO PANEL (Premium Enterprise HRMS Banner) -->
-    <div class="left-hero">
-        <div>
-            <div class="left-hero-badge">
-                <i class="fa-solid fa-shield-halved"></i> Enterprise Portal
+<!-- Embedded SVG Icons -->
+<svg xmlns="http://www.w3.org/2000/svg" style="display: none;">
+  <symbol id="icon-user" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+    <circle cx="12" cy="7" r="4"></circle>
+  </symbol>
+  <symbol id="icon-lock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+    <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+  </symbol>
+  <symbol id="icon-eye" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+    <circle cx="12" cy="12" r="3"></circle>
+  </symbol>
+  <symbol id="icon-eye-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"></path>
+    <line x1="1" y1="1" x2="23" y2="23"></line>
+  </symbol>
+  <symbol id="icon-arrow-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <line x1="5" y1="12" x2="19" y2="12"></line>
+    <polyline points="12 5 19 12 12 19"></polyline>
+  </symbol>
+  <symbol id="icon-shield-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+    <path d="m9 12 2 2 4-4"></path>
+  </symbol>
+  <symbol id="icon-cpu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="4" y="4" width="16" height="16" rx="2" ry="2"></rect>
+    <rect x="9" y="9" width="6" height="6"></rect>
+    <line x1="9" y1="1" x2="9" y2="4"></line>
+    <line x1="15" y1="1" x2="15" y2="4"></line>
+    <line x1="9" y1="20" x2="9" y2="23"></line>
+    <line x1="15" y1="20" x2="15" y2="23"></line>
+    <line x1="20" y1="9" x2="23" y2="9"></line>
+    <line x1="20" y1="14" x2="23" y2="14"></line>
+    <line x1="1" y1="9" x2="4" y2="9"></line>
+    <line x1="1" y1="14" x2="4" y2="14"></line>
+  </symbol>
+  <symbol id="icon-zap" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon>
+  </symbol>
+  <symbol id="icon-alert" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <circle cx="12" cy="12" r="10"></circle>
+    <line x1="12" y1="8" x2="12" y2="12"></line>
+    <line x1="12" y1="16" x2="12.01" y2="16"></line>
+  </symbol>
+  <symbol id="icon-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <polyline points="20 6 9 17 4 12"></polyline>
+  </symbol>
+</svg>
+
+<div class="auth-container">
+    <!-- LEFT SHOWCASE PANEL (Enterprise Cloud HRMS) -->
+    <div class="showcase-panel">
+        <div class="showcase-top">
+            <div class="showcase-brand-lockup">
+                <a href="/login">
+                    <img src="/images/Textora_Monochrome_White.svg" alt="Textora Technologies" class="showcase-logo-svg" onerror="this.onerror=null; this.src='/images/textoratech2-logo.png';">
+                </a>
             </div>
-            
-            <div class="left-hero-content">
-                <h1>Textora Technology</h1>
-                <p>Welcome to the unified workforce platform. Manage your attendance, leave, payroll, performance, and enterprise services in one secure workspace.</p>
-                
-                <div class="hero-features">
-                    <div class="feature-item">
-                        <div class="feature-icon">
-                            <i class="fa-solid fa-user-tie"></i>
-                        </div>
-                        <div class="feature-text">
-                            <span class="feature-title">Employee Self-Service</span>
-                            <span class="feature-desc">Profile, timecards, documents, and referrals</span>
-                        </div>
+
+            <div class="showcase-badge">
+                <svg><use href="#icon-shield-check"></use></svg>
+                <span>Enterprise Portal Edition</span>
+            </div>
+
+            <h1 class="showcase-headline">
+                Unified Workforce &amp; <span>Human Capital</span> Intelligence.
+            </h1>
+            <p class="showcase-sub">
+                Enterprise workforce operating system delivering automated biometric attendance, multi-tier approvals, and transparent compensation governance.
+            </p>
+
+            <div class="showcase-features">
+                <div class="feature-card">
+                    <div class="feature-icon-wrap">
+                        <svg><use href="#icon-cpu"></use></svg>
                     </div>
-                    <div class="feature-item">
-                        <div class="feature-icon">
-                            <i class="fa-solid fa-file-invoice-dollar"></i>
-                        </div>
-                        <div class="feature-text">
-                            <span class="feature-title">Payroll & Compensation</span>
-                            <span class="feature-desc">Salary slips, tax computation, and expense claims</span>
-                        </div>
+                    <div class="feature-info">
+                        <h4>Biometric &amp; Shift Telemetry</h4>
+                        <p>Real-time attendance tracking, automated clock-in regularization, and leave wallet ledgers.</p>
                     </div>
-                    <div class="feature-item">
-                        <div class="feature-icon">
-                            <i class="fa-solid fa-lock"></i>
-                        </div>
-                        <div class="feature-text">
-                            <span class="feature-title">Enterprise Security</span>
-                            <span class="feature-desc">Encrypted sessions with role-based access control</span>
-                        </div>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-icon-wrap">
+                        <svg><use href="#icon-zap"></use></svg>
+                    </div>
+                    <div class="feature-info">
+                        <h4>Autonomous Workflow Engine</h4>
+                        <p>Multi-level hierarchical approval chains for timesheets, claims, appraisals, and referrals.</p>
+                    </div>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-icon-wrap">
+                        <svg><use href="#icon-shield-check"></use></svg>
+                    </div>
+                    <div class="feature-info">
+                        <h4>SOC 2 &amp; Statutory Governance</h4>
+                        <p>256-bit encrypted sessions, continuous audit telemetry, and role-based data isolation.</p>
                     </div>
                 </div>
             </div>
         </div>
 
-        <div class="left-hero-footer">
-            <span>&copy; 2026 Textora Technologies</span>
-            <span>Version 2.4.0</span>
+        <div class="showcase-footer">
+            <div class="status-indicator">
+                <span class="status-dot"></span>
+                <span>All Systems Operational</span>
+            </div>
+            <span class="compliance-pill">SOC 2 TYPE II • ISO 27001 • v2.6</span>
         </div>
     </div>
 
-    <!-- RIGHT SIDE: LOGIN FORM -->
-    <div class="right-side">
-        <!-- Brand Header & Logo -->
-        <div class="form-header">
-            <a href="/login" class="text-decoration-none">
-                <img th:src="@{/images/textora-brand-light.png}" src="/images/textora-brand-light.png" alt="Textora Technologies" onerror="this.onerror=null; this.src='/images/textora-logo.png';">
-            </a>
-            <h2>Welcome Back!</h2>
-            <p>Please enter your credentials to access your account</p>
-        </div>
-
-        <!-- Flash Messages -->
-        <div th:if="${param.error}" class="alert alert-danger d-flex align-items-center mb-4 py-2 px-3" style="background-color: #fee2e2; color: #b91c1c; border: 1px solid #fecaca; font-size: 0.85rem;">
-            <i class="fa-solid fa-circle-exclamation me-2"></i>
-            <span>Invalid User ID or Password. Please try again.</span>
-        </div>
-        <div th:if="${param.logout}" class="alert alert-success d-flex align-items-center mb-4 py-2 px-3" style="background-color: #dcfce7; color: #15803d; border: 1px solid #bbf7d0; font-size: 0.85rem;">
-            <i class="fa-solid fa-circle-check me-2"></i>
-            <span>You have been safely logged out.</span>
-        </div>
-
-        <!-- Login Form -->
-        <form action="/perform_login" method="post">
-            <input type="hidden" name="portalType" value="employee">
-            
-            <div class="mb-3">
-                <label class="form-label fw-bold text-dark small mb-1">User ID / Employee Code</label>
-                <div class="input-group">
-                    <span class="input-group-text"><i class="fa-solid fa-user"></i></span>
-                    <input type="text" name="username" class="form-control" placeholder="e.g. EMP114 or EMP002" required autofocus>
-                </div>
+    <!-- RIGHT AUTHENTICATION PANEL -->
+    <div class="auth-panel">
+        <div>
+            <div class="auth-header">
+                <a href="/login" class="brand-logo-wrap">
+                    <img src="/images/Textora_Light_Background.svg" alt="Textora Technologies" class="brand-logo-svg" onerror="this.onerror=null; this.src='/images/textoratech2-logo.png';">
+                </a>
+                <h2 class="auth-title">Sign in to your account</h2>
+                <p class="auth-desc">Welcome back! Please enter your employee credentials to access your workspace.</p>
             </div>
 
-            <div class="mb-3">
-                <label class="form-label fw-bold text-dark small mb-1">Password</label>
-                <div class="input-group">
-                    <span class="input-group-text"><i class="fa-solid fa-lock"></i></span>
-                    <input type="password" name="password" id="employeePassword" class="form-control" placeholder="Enter your password" required>
-                    <button class="btn btn-toggle-password" type="button" onclick="togglePassword('employeePassword', 'eyeIconEmp')" title="Toggle password visibility">
-                        <i class="fa-solid fa-eye-slash" id="eyeIconEmp"></i>
-                    </button>
-                </div>
+            <!-- Flash Error Message -->
+            <div th:if="${param.error}" class="auth-alert error">
+                <svg><use href="#icon-alert"></use></svg>
+                <span>Invalid Employee ID or password. Please verify your credentials and try again.</span>
             </div>
-            
-            <div class="d-flex justify-content-between align-items-center mb-4">
-                <div class="form-check">
-                    <input class="form-check-input" type="checkbox" id="rememberMe" name="remember-me">
-                    <label class="form-check-label text-muted small" for="rememberMe">
-                        Remember me
+
+            <!-- Flash Logout Message -->
+            <div th:if="${param.logout}" class="auth-alert success">
+                <svg><use href="#icon-check"></use></svg>
+                <span>You have been securely signed out.</span>
+            </div>
+
+            <!-- Login Form -->
+            <form action="/perform_login" method="post">
+                <input type="hidden" name="portalType" value="employee">
+
+                <div class="form-group">
+                    <label class="form-label" for="usernameInput">Employee ID / Corporate Email</label>
+                    <div class="input-wrap">
+                        <svg class="input-icon"><use href="#icon-user"></use></svg>
+                        <input type="text" 
+                               id="usernameInput" 
+                               name="username" 
+                               class="form-input" 
+                               placeholder="e.g. EMP114 or name@textoratech.com" 
+                               required 
+                               autofocus 
+                               autocomplete="username">
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label" for="passwordInput">Password</label>
+                    <div class="input-wrap">
+                        <svg class="input-icon"><use href="#icon-lock"></use></svg>
+                        <input type="password" 
+                               id="passwordInput" 
+                               name="password" 
+                               class="form-input" 
+                               placeholder="Enter your account password" 
+                               required 
+                               autocomplete="current-password"
+                               style="padding-right: 44px;">
+                        <button type="button" 
+                                class="toggle-password-btn" 
+                                onclick="toggleAuthPassword()" 
+                                aria-label="Toggle password visibility"
+                                title="Toggle password visibility">
+                            <svg id="eyeIcon" aria-hidden="true"><use href="#icon-eye"></use></svg>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="form-meta">
+                    <label class="checkbox-label" for="rememberMe">
+                        <input type="checkbox" name="remember-me" id="rememberMe">
+                        <span>Remember this device</span>
                     </label>
+                    <a href="/forgot-password" class="forgot-link">Forgot Password?</a>
                 </div>
-                <a href="/forgot-password" class="text-decoration-none small fw-semibold" style="color: #dc2626;">Forgot Password?</a>
+
+                <button type="submit" class="submit-btn">
+                    <span>Sign In to Dashboard</span>
+                    <svg><use href="#icon-arrow-right"></use></svg>
+                </button>
+            </form>
+
+            <!-- Quick Portals Access -->
+            <div class="portal-bar">
+                <div class="portal-bar-title">Quick Portal Access</div>
+                <div class="portal-links">
+                    <a href="/erp-login" class="portal-pill">
+                        <svg width="12" height="12"><use href="#icon-cpu"></use></svg>
+                        <span>ERP &amp; Timesheet</span>
+                    </a>
+                    <a href="/payroll-login" class="portal-pill">
+                        <svg width="12" height="12"><use href="#icon-shield-check"></use></svg>
+                        <span>Payroll &amp; Tax</span>
+                    </a>
+                    <a href="/mediclaim-login" class="portal-pill">
+                        <svg width="12" height="12"><use href="#icon-zap"></use></svg>
+                        <span>Health Shield</span>
+                    </a>
+                    <a href="/ticket-login" class="portal-pill">
+                        <svg width="12" height="12"><use href="#icon-alert"></use></svg>
+                        <span>IT Helpdesk</span>
+                    </a>
+                </div>
             </div>
+        </div>
 
-            <button type="submit" class="login-btn shadow-sm">
-                <span>Sign In to Portal</span>
-                <i class="fa-solid fa-arrow-right"></i>
-            </button>
-        </form>
-
-        <!-- Footer -->
-        <div class="form-footer">
-            <span>Need assistance? Contact <a href="mailto:support@textoratechnologies.com">IT Support Desk</a></span>
+        <div class="auth-footer">
+            <span>Need assistance? Contact <a href="mailto:support@textoratech.com">support@textoratech.com</a></span>
         </div>
     </div>
 </div>
 
-<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
 <script>
-    function togglePassword(inputId, iconId) {
-        const passwordInput = document.getElementById(inputId);
-        const eyeIcon = document.getElementById(iconId);
-
-        if (passwordInput.type === "password") {
-            passwordInput.type = "text";
-            eyeIcon.classList.remove("fa-eye-slash");
-            eyeIcon.classList.add("fa-eye");
+    function toggleAuthPassword() {
+        const input = document.getElementById('passwordInput');
+        const eyeIcon = document.getElementById('eyeIcon');
+        if (!input || !eyeIcon) return;
+        
+        if (input.type === 'password') {
+            input.type = 'text';
+            eyeIcon.innerHTML = '<use href="#icon-eye-off"></use>';
         } else {
-            passwordInput.type = "password";
-            eyeIcon.classList.remove("fa-eye");
-            eyeIcon.classList.add("fa-eye-slash");
+            input.type = 'password';
+            eyeIcon.innerHTML = '<use href="#icon-eye"></use>';
         }
     }
 </script>

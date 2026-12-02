@@ -23,41 +23,29 @@
             --success-light: #ecfdf5;
             --warning: #f59e0b;
             --danger: #ef4444;
-            --radius-lg: 0px;
-            --radius-md: 0px;
+            --radius-lg: 12px;
+            --radius-md: 8px;
             --shadow-sm: 0 1px 3px rgba(0,0,0,0.05);
             --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -1px rgba(0, 0, 0, 0.02);
             --shadow-lg: 0 10px 15px -3px rgba(0,0,0,0.05), 0 4px 6px -2px rgba(0,0,0,0.02);
         }
-
-                * {
-            box-sizing: border-box;
-            border-radius: 0 !important;
-        }
+        /* ─── Global: modern system font, clean border-radius ─── */
+        * { box-sizing: border-box; }
 
         body, button, input, select, textarea, h1, h2, h3, h4, h5, h6, p, label, th, td {
-            font-family: Arial, sans-serif;
+            font-family: 'Plus Jakarta Sans', system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
         }
 
-        span:not([class*="fa-"]), a:not([class*="fa-"]) {
-            font-family: Arial, sans-serif;
+        /* FontAwesome glyph protection */
+        .fa, .fas, .far, .fab, .fal, .fa-solid, .fa-regular, .fa-brands,
+        [class^="fa-"], [class*=" fa-"] {
+            font-family: 'Font Awesome 6 Free', 'Font Awesome 6 Brands', 'FontAwesome' !important;
         }
+        .fas, .fa-solid { font-weight: 900 !important; }
+        .far, .fa-regular { font-weight: 400 !important; }
+        .fab, .fa-brands { font-family: 'Font Awesome 6 Brands' !important; font-weight: 400 !important; }
 
-        /* Protect FontAwesome webfont icons from Arial overrides */
-        .fa, .fas, .fa-solid, [class^="fa-"], [class*=" fa-"] {
-            font-family: 'Font Awesome 6 Free' !important;
-            font-weight: 900;
-        }
-        .far, .fa-regular {
-            font-family: 'Font Awesome 6 Free' !important;
-            font-weight: 400;
-        }
-        .fab, .fa-brands {
-            font-family: 'Font Awesome 6 Brands' !important;
-            font-weight: 400;
-        }
-
-        body {
+body {
             font-family: Arial, sans-serif;
             background-color: var(--bg-body);
             color: var(--text-dark);
@@ -620,7 +608,7 @@
                 <div class="d-flex align-items-center gap-2 mt-1">
                     <p class="mb-0 text-muted" th:text="${employeeProfile.designation != null ? employeeProfile.designation : 'Employee'}">Software Engineer</p>
                     <span class="badge bg-light text-dark border d-flex align-items-center gap-1 py-1 px-2" style="font-size: 0.75rem; border-radius: 4px !important;">
-                        <img src="/images/textora-icon.png" onerror="this.onerror=null; this.src='/images/textora-app-icon.png';" alt="Textora" style="height: 14px; width: 14px; object-fit: contain; border: none; border-radius: 0 !important;">
+                        <img src="/images/Textora_Icon.svg" alt="Textora" style="height:14px;width:14px;object-fit:contain;">
                         <span>Textora Technology</span>
                     </span>
                 </div>

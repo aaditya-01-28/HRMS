@@ -61,6 +61,11 @@
             margin: 0 auto 25px; color: var(--bs-accent); font-size: 2.5rem;
             box-shadow: 0 10px 20px rgba(37, 99, 235, 0.15);
         }
+    
+        /* FontAwesome glyph protection */
+        .fa,.fas,.far,.fab,.fal,.fa-solid,.fa-regular,.fa-brands,[class^="fa-"],[class*=" fa-"]{font-family:'Font Awesome 6 Free','Font Awesome 6 Brands','FontAwesome'!important;}
+        .fas,.fa-solid{font-weight:900!important;}.far,.fa-regular{font-weight:400!important;}
+        .fab,.fa-brands{font-family:'Font Awesome 6 Brands'!important;font-weight:400!important;}
     </style>
 </head>
 <body>

@@ -19,6 +19,11 @@
         thead th { background-color: #f8fafc; color: #64748b; font-size: 0.75rem; text-transform: uppercase; letter-spacing: 1px; border-bottom: 2px solid #cbd5e1; }
         .table-hover tbody tr:hover { background-color: #f8fafc; }
         .badge-action { font-size: 0.7rem; padding: 5px 10px; border-radius: 4px; letter-spacing: 0.5px; }
+    
+        /* FontAwesome glyph protection */
+        .fa,.fas,.far,.fab,.fal,.fa-solid,.fa-regular,.fa-brands,[class^="fa-"],[class*=" fa-"]{font-family:'Font Awesome 6 Free','Font Awesome 6 Brands','FontAwesome'!important;}
+        .fas,.fa-solid{font-weight:900!important;}.far,.fa-regular{font-weight:400!important;}
+        .fab,.fa-brands{font-family:'Font Awesome 6 Brands'!important;font-weight:400!important;}
     </style>
 
     <link href="/css/style.css" rel="stylesheet">

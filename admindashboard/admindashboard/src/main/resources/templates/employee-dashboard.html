@@ -558,6 +558,11 @@
             transform: scale(1.05);
         }
 
+    
+        /* FontAwesome glyph protection */
+        .fa,.fas,.far,.fab,.fal,.fa-solid,.fa-regular,.fa-brands,[class^="fa-"],[class*=" fa-"]{font-family:'Font Awesome 6 Free','Font Awesome 6 Brands','FontAwesome'!important;}
+        .fas,.fa-solid{font-weight:900!important;}.far,.fa-regular{font-weight:400!important;}
+        .fab,.fa-brands{font-family:'Font Awesome 6 Brands'!important;font-weight:400!important;}
     </style>
     <link href="/css/style.css" rel="stylesheet">
 
@@ -781,17 +786,17 @@
             <img src="/images/textoratech2-logo.png"
                  alt="Textora Technology"
                  style="height: 48px; width: auto; object-fit: contain;">
-            <span class="ms-3 fw-bold text-dark"
+            <h1 class="ms-3 fw-bold text-dark mb-0 d-inline-block"
                   style="font-size: 1.4rem; letter-spacing: 1px; text-transform: uppercase; white-space: nowrap;">
                 Textora Technology
-            </span>
+            </h1>
         </div>
 
         <div class="col-md-4 position-relative z-3">
 
             <div class="search-box-wrapper d-flex align-items-center bg-white border px-3 py-2 shadow-sm">
-                <i class="fas fa-search text-muted"></i>
-                <input type="text" class="form-control border-0 shadow-none bg-transparent ms-2 p-0" id="empSearchInput" placeholder="Search colleagues..." autocomplete="off">
+                <i class="fas fa-search text-muted" aria-hidden="true"></i>
+                <input type="text" class="form-control border-0 shadow-none bg-transparent ms-2 p-0" id="empSearchInput" placeholder="Search colleagues..." aria-label="Search colleagues" autocomplete="off">
             </div>
 
             <div id="searchResultsDropdown" class="search-dropdown-card d-none">
@@ -830,7 +835,7 @@
                         <i class="fas fa-user-cog me-2"></i>Self Services
                     </div>
                     <div>
-                        <a href="#" class="small fw-bold text-white text-decoration-none me-3" onclick="openPrefModal('services', event)"><i class="fas fa-edit"></i> Edit</a>
+                        <a href="#" class="small fw-bold text-white text-decoration-none me-3" role="button" aria-label="Edit Pinned Services" onclick="openPrefModal('services', event)"><i class="fas fa-edit" aria-hidden="true"></i> Edit</a>
                         <a href="#expandedSelfServices" data-bs-toggle="collapse" role="button" aria-expanded="false" aria-controls="expandedSelfServices" class="small fw-bold text-white text-decoration-none" id="viewAllSelfServicesBtn">View All</a>
                     </div>
                 </div>
@@ -912,7 +917,7 @@
                         <i class="fas fa-th me-2"></i>Applications
                     </div>
                     <div>
-                        <a href="#" class="small fw-bold text-white text-decoration-none me-3" onclick="openPrefModal('apps', event)"><i class="fas fa-edit"></i> Edit</a>
+                        <a href="#" class="small fw-bold text-white text-decoration-none me-3" role="button" aria-label="Edit Pinned Applications" onclick="openPrefModal('apps', event)"><i class="fas fa-edit" aria-hidden="true"></i> Edit</a>
                         <a href="#expandedApps" data-bs-toggle="collapse" role="button" aria-expanded="false" aria-controls="expandedApps" class="small fw-bold text-white text-decoration-none" id="viewAllAppsBtn">View All</a>
                     </div>
                 </div>

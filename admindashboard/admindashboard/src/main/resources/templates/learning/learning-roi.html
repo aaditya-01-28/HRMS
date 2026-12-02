@@ -114,7 +114,12 @@
     .toggle-sidebar-btn:hover { background: #f4f7fb; color: #0052cc; }
     .sidebar.collapsed .toggle-sidebar-btn { transform: rotate(180deg); }
     .sidebar.collapsed .company-logo { width: 32px; height: 32px; }
-</style>
+
+        /* FontAwesome glyph protection */
+        .fa,.fas,.far,.fab,.fal,.fa-solid,.fa-regular,.fa-brands,[class^="fa-"],[class*=" fa-"]{font-family:'Font Awesome 6 Free','Font Awesome 6 Brands','FontAwesome'!important;}
+        .fas,.fa-solid{font-weight:900!important;}.far,.fa-regular{font-weight:400!important;}
+        .fab,.fa-brands{font-family:'Font Awesome 6 Brands'!important;font-weight:400!important;}
+    </style>
 </head>
 <body>
 

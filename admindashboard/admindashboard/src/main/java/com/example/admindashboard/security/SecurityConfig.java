@@ -94,9 +94,12 @@ public class SecurityConfig {
                                 return;
                             }
 
-                            // NORMAL ROLE-BASED ROUTING
+                            // NORMAL ROLE-BASED ROUTING WITH OPEN REDIRECT SANITIZATION
                             String customRedirectUrl = request.getParameter("redirectUrl");
-                            if (customRedirectUrl != null && !customRedirectUrl.isEmpty()) {
+                            if (customRedirectUrl != null && !customRedirectUrl.isEmpty() 
+                                    && customRedirectUrl.startsWith("/") 
+                                    && !customRedirectUrl.startsWith("//") 
+                                    && !customRedirectUrl.contains(":")) {
                                 response.sendRedirect(customRedirectUrl);
                             }
                             else if (authorities.contains("admin_dashboard_view") || !isClient) {

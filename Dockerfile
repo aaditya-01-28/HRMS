@@ -19,5 +19,5 @@ RUN ./mvnw clean package -DskipTests
 # Expose port
 EXPOSE 8080
 
-# Run app
-CMD ["sh", "-c", "java -jar target/admindashboard-0.0.1-SNAPSHOT.jar --server.port=${PORT}"]
+# Run app with container-safe memory limits
+CMD ["sh", "-c", "java -Xmx384m -XX:+UseContainerSupport -jar target/admindashboard-0.0.1-SNAPSHOT.jar --server.port=${PORT:-8080}"]

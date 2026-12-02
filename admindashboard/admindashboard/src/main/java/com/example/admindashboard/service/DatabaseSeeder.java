@@ -171,6 +171,14 @@ public class DatabaseSeeder implements CommandLineRunner {
         }
 
         try {
+            System.out.println("🛠️ Patching teams table manager_id constraint...");
+            jdbcTemplate.execute("ALTER TABLE teams ALTER COLUMN manager_id DROP NOT NULL");
+            System.out.println("✅ teams.manager_id constraint successfully patched.");
+        } catch (Exception e) {
+            System.out.println("⚡ teams.manager_id constraint is already nullable or table not created yet.");
+        }
+
+        try {
             System.out.println("🛠️ Adding missing recruitment columns to database...");
             jdbcTemplate.execute("ALTER TABLE referrals ADD COLUMN IF NOT EXISTS candidate_current_role VARCHAR(255)");
             jdbcTemplate.execute("ALTER TABLE referrals ADD COLUMN IF NOT EXISTS current_company VARCHAR(255)");
@@ -627,7 +635,7 @@ public class DatabaseSeeder implements CommandLineRunner {
             user.setRole(adminRole);
 
             user.setFullName("Anil Sharma");
-            user.setEmail("admin@wcg.com");
+            user.setEmail("admin@textorasms.com");
 
             EmployeeProfile profile = new EmployeeProfile();
 
@@ -649,7 +657,7 @@ public class DatabaseSeeder implements CommandLineRunner {
             hrUser.setPassword("{noop}welcome123");
             hrUser.setRole(seniorHrRole);
             hrUser.setFullName("Priya Sharma");
-            hrUser.setEmail("priya.hr@whitecirclegroup.com");
+            hrUser.setEmail("priya.hr@textorasms.com");
 
             EmployeeProfile hrProfile = new EmployeeProfile();
             hrProfile.setDesignation("HR Director");
@@ -677,7 +685,7 @@ public class DatabaseSeeder implements CommandLineRunner {
             finUser.setPassword("{noop}welcome123");
             finUser.setRole(financeRole);
             finUser.setFullName("Kavita Finance");
-            finUser.setEmail("accounts@wcg.com");
+            finUser.setEmail("accounts@textorasms.com");
 
             EmployeeProfile finProfile = new EmployeeProfile();
             finProfile.setDesignation("Payroll Manager");
@@ -697,7 +705,7 @@ public class DatabaseSeeder implements CommandLineRunner {
             recUser.setPassword("{noop}welcome123");
             recUser.setRole(recruiterRole);
             recUser.setFullName("Sneha Gupta");
-            recUser.setEmail("sneha.talent@whitecirclegroup.com");
+            recUser.setEmail("sneha.talent@textorasms.com");
 
             EmployeeProfile recProfile = new EmployeeProfile();
             recProfile.setDesignation("Lead Recruiter");
@@ -717,7 +725,7 @@ public class DatabaseSeeder implements CommandLineRunner {
             user.setPassword("{noop}welcome123");
             user.setRole(itSupportRole);
             user.setFullName("Ravi IT");
-            user.setEmail("it.support@wcg.com");
+            user.setEmail("it.support@textorasms.com");
 
             EmployeeProfile profile = new EmployeeProfile();
             profile.setDesignation("IT Support");
@@ -736,7 +744,7 @@ public class DatabaseSeeder implements CommandLineRunner {
             user.setPassword("{noop}welcome123");
             user.setRole(hrManagerRole);
             user.setFullName("Neha Verma");
-            user.setEmail("hr.manager@wcg.com");
+            user.setEmail("hr.manager@textorasms.com");
 
             EmployeeProfile profile = new EmployeeProfile();
             profile.setDesignation("HR Manager");
@@ -755,7 +763,7 @@ public class DatabaseSeeder implements CommandLineRunner {
             user.setUsername("EMP701");
             user.setRole(projectManagerRole);
             user.setFullName("Amit Project");
-            user.setEmail("pm@wcg.com");
+            user.setEmail("pm@textorasms.com");
 
             EmployeeProfile profile = new EmployeeProfile();
             profile.setDesignation("Project Manager");
@@ -774,7 +782,7 @@ public class DatabaseSeeder implements CommandLineRunner {
             user.setUsername("EMP801");
             user.setRole(auditorRole);
             user.setFullName("Audit Officer");
-            user.setEmail("auditor@wcg.com");
+            user.setEmail("auditor@textorasms.com");
 
             EmployeeProfile profile = new EmployeeProfile();
             profile.setDesignation("Auditor");
@@ -793,7 +801,7 @@ public class DatabaseSeeder implements CommandLineRunner {
             user.setUsername("EMP901");
             user.setRole(transportRole);
             user.setFullName("Transport Head");
-            user.setEmail("transport@wcg.com");
+            user.setEmail("transport@textorasms.com");
 
             EmployeeProfile profile = new EmployeeProfile();
             profile.setDesignation("Transport Manager");
@@ -812,7 +820,7 @@ public class DatabaseSeeder implements CommandLineRunner {
             user.setUsername("EMP1001");
             user.setRole(lndRole);
             user.setFullName("Learning Head");
-            user.setEmail("learning@wcg.com");
+            user.setEmail("learning@textorasms.com");
 
             EmployeeProfile profile = new EmployeeProfile();
             profile.setDesignation("L&D Head");
@@ -831,7 +839,7 @@ public class DatabaseSeeder implements CommandLineRunner {
             user.setPassword("{noop}Admin@123");
             user.setRole(hrExecutiveRole);
             user.setFullName("Pooja Singh");
-            user.setEmail("hr.exec@wcg.com");
+            user.setEmail("hr.exec@textorasms.com");
 
             EmployeeProfile profile = new EmployeeProfile();
             profile.setDesignation("HR Executive");
@@ -849,7 +857,7 @@ public class DatabaseSeeder implements CommandLineRunner {
             user.setPassword("{noop}Admin@123");
             user.setRole(financeRole);
             user.setFullName("Kavita Finance");
-            user.setEmail("accounts@wcg.com");
+            user.setEmail("accounts@textorasms.com");
 
             EmployeeProfile profile = new EmployeeProfile();
             profile.setDesignation("Finance Manager");
@@ -963,7 +971,7 @@ public class DatabaseSeeder implements CommandLineRunner {
             List<InsurancePolicy> existingPolicies = insurancePolicyRepository.findAll();
             for (InsurancePolicy p : existingPolicies) {
                 if (p.getPolicyName() == null || p.getPolicyName().trim().isEmpty()) {
-                    p.setPolicyName("WhiteCircle Comprehensive Health Shield - Gold Plan");
+                    p.setPolicyName("Textora Comprehensive Health Shield - Gold Plan");
                     insurancePolicyRepository.save(p);
                 }
             }
@@ -1338,7 +1346,7 @@ public class DatabaseSeeder implements CommandLineRunner {
             user.setPassword("{noop}Welcome@123");
             user.setRole(facL2);
             user.setFullName("Rajesh Kumar");
-            user.setEmail("facility.l2@wcg.com");
+            user.setEmail("facility.l2@textorasms.com");
             user.setDesignation("Facilities Admin");
 
             EmployeeProfile profile = new EmployeeProfile();
@@ -1361,7 +1369,7 @@ public class DatabaseSeeder implements CommandLineRunner {
             user.setPassword("{noop}Welcome@123");
             user.setRole(facL3);
             user.setFullName("Sanjay Singh");
-            user.setEmail("facility.l3@wcg.com");
+            user.setEmail("facility.l3@textorasms.com");
             user.setDesignation("Facility Head");
 
             EmployeeProfile profile = new EmployeeProfile();
@@ -1387,7 +1395,7 @@ public class DatabaseSeeder implements CommandLineRunner {
         userIt.setPassword("{noop}Welcome@123");
         userIt.setRole(itL3);
         userIt.setFullName("Rajesh Kumar");
-        userIt.setEmail("it.head@wcg.com");
+        userIt.setEmail("it.head@textorasms.com");
         userIt.setDesignation("Senior IT Head");
 
         EmployeeProfile profileIt = userIt.getEmployeeProfile();
@@ -1414,7 +1422,7 @@ public class DatabaseSeeder implements CommandLineRunner {
             user.setPassword("{noop}Welcome@123");
             user.setRole(rewardsL2Role);
             user.setFullName("Neha Sharma");
-            user.setEmail("rewards.l2@wcg.com");
+            user.setEmail("rewards.l2@textorasms.com");
             user.setDesignation("Rewards Manager");
 
             EmployeeProfile profile = new EmployeeProfile();
@@ -1437,7 +1445,7 @@ public class DatabaseSeeder implements CommandLineRunner {
             user.setPassword("{noop}Welcome@123");
             user.setRole(rewardsL3Role);
             user.setFullName("Rohit Sharma");
-            user.setEmail("rewards.adminwcg@gmail.com");
+            user.setEmail("rewards.admin@textorasms.com");
             user.setDesignation("Rewards Admin");
 
             EmployeeProfile profile = new EmployeeProfile();
@@ -1460,7 +1468,7 @@ public class DatabaseSeeder implements CommandLineRunner {
             m1.setItemName("WCG T-Shirt");
             m1.setCategory("Apparel");
             m1.setBrand("WCG Custom");
-            m1.setDescription("Premium quality white cotton t-shirt with WhiteCircle logo.");
+            m1.setDescription("Premium quality white cotton t-shirt with Textora Technologies logo.");
             m1.setRedemptionPoints(600);
             m1.setTotalStocks(15);
             m1.setPerUserLimit(1);
@@ -2179,7 +2187,7 @@ public class DatabaseSeeder implements CommandLineRunner {
         }
 
         if (securityPolicyRepository.count() == 0) {
-            seedSecurityPolicy("Firewall Policy", "Firewall", "Configures inbound and outbound traffic rules for WhiteCircle corporate network.", "Active", LocalDate.now().minusMonths(1), LocalDate.now().plusMonths(5), 98);
+            seedSecurityPolicy("Firewall Policy", "Firewall", "Configures inbound and outbound traffic rules for Textora corporate network.", "Active", LocalDate.now().minusMonths(1), LocalDate.now().plusMonths(5), 98);
             seedSecurityPolicy("Data Encryption Policy", "Encryption", "Mandates AES-256 encryption for all data-at-rest on company laptops and databases.", "Active", LocalDate.now().minusWeeks(2), LocalDate.now().plusMonths(6), 100);
             seedSecurityPolicy("Multi-Factor Authentication", "Access Control", "Requires MFA for accessing VPN, emails, and internal HRMS portal from outside office.", "Active", LocalDate.now().minusMonths(3), LocalDate.now().plusMonths(3), 95);
             seedSecurityPolicy("BYOD Security Policy", "Access Control", "Defines MDM security profiles required for personal mobile devices used for work.", "Under Review", LocalDate.now().minusMonths(5), LocalDate.now().plusWeeks(2), 75);
@@ -2216,7 +2224,7 @@ public class DatabaseSeeder implements CommandLineRunner {
             seedItTicket("IT-TKT-107", "EMP401", "Sneha Gupta", "Hardware Issue", "Dual Monitor Setup Request", "Medium", "Open", LocalDate.now().minusDays(2), "Requesting an extra 24-inch monitor for recruiter dashboard operations.", "EMP0001");
             seedItTicket("IT-TKT-108", "EMP501", "Ravi IT", "Network/Connectivity", "Wi-Fi Connectivity in Cafeteria", "Low", "Closed", LocalDate.now().minusDays(12), "No signal or slow speed in the cafeteria area.", "EMP0001");
             seedItTicket("IT-TKT-109", "EMP1101", "Pooja Singh", "Software Issue", "Docker Desktop Startup Fail", "High", "Open", LocalDate.now().minusDays(1), "Docker Desktop failing to start after recent Windows update.", "EMP0001");
-            seedItTicket("IT-TKT-110", "EMP701", "Amit Project", "Access/Permission", "Jira Project Board Access", "Medium", "Open", LocalDate.now(), "Need developer access to WhiteCircle HRMS project board.", "EMP0001");
+            seedItTicket("IT-TKT-110", "EMP701", "Amit Project", "Access/Permission", "Jira Project Board Access", "Medium", "Open", LocalDate.now(), "Need developer access to Textora HRMS project board.", "EMP0001");
             System.out.println("✅ Seeded IT Service Requests.");
         }
 
@@ -2749,24 +2757,24 @@ public class DatabaseSeeder implements CommandLineRunner {
             certificationRepository.save(new com.example.admindashboard.model.Certification("CERT-002", "Leadership Excellence Certificate", "Executive Board", "Management", "Lifetime", 86, "Active"));
             certificationRepository.save(new com.example.admindashboard.model.Certification("CERT-003", "Data Privacy & GDPR Specialist", "Compliance Office", "Legal & Compliance", "1 Year", 210, "Active"));
             for (int i = 4; i <= 34; i++) {
-                certificationRepository.save(new com.example.admindashboard.model.Certification("CERT-0" + i, "Professional Competency Cert " + i, "WhiteCircle L&D", "General", "2 Years", 50 + i, "Active"));
+                certificationRepository.save(new com.example.admindashboard.model.Certification("CERT-0" + i, "Professional Competency Cert " + i, "Textora L&D", "General", "2 Years", 50 + i, "Active"));
             }
         }
         // ==========================================
         // SEED BGV CANDIDATES (USING EXISTING EMPLOYEES)
         // ==========================================
         if (candidateRepository.count() == 0) {
-            seedCandidate("EMP114", "Om Tripathi", "om.tripathi@example.com", "Marketing Lead", "Engineering", "12-08-2026", "Aman HR", "Bangalore", "9876543210", 1200000.0, "Ongoing", "KPMG", "Address Verification", "LinkedIn");
-            seedCandidate("EMP187", "Om Singrore", "om.singrore@example.com", "Project Manager", "Product", "15-08-2026", "Rohit HR", "Delhi", "9876543211", 1800000.0, "Ongoing", "EY", "Criminal Check", "Naukri");
-            seedCandidate("EMP129", "Saumya Katare", "saumya.katare@example.com", "IOS Developer", "Engineering", "20-08-2026", "Aman HR", "Mumbai", "9876543212", 1500000.0, "Pending", "PWC", "Education Verification", "Indeed");
-            seedCandidate("EMP201", "Priya Sharma", "priya.sharma@example.com", "HR Director", "HR", "22-08-2026", "Rohit HR", "Pune", "9876543213", 1400000.0, "Completed", "KPMG", "Address Verification", "Referral");
-            seedCandidate("EMP601", "Neha Verma", "neha.verma@example.com", "HR Manager", "HR", "01-09-2026", "Aman HR", "Hyderabad", "9876543214", 1100000.0, "Ongoing", "EY", "Past Employment", "LinkedIn");
-            seedCandidate("EMP701", "Amit Project", "amit.project@example.com", "Project Manager", "Project Management", "05-09-2026", "Rohit HR", "Bangalore", "9876543215", 2500000.0, "Completed", "PWC", "Criminal Check", "Naukri");
+            seedCandidate("EMP114", "Om Tripathi", "om.tripathi@textorasms.com", "Marketing Lead", "Engineering", "12-08-2026", "Aman HR", "Bangalore", "9876543210", 1200000.0, "Ongoing", "KPMG", "Address Verification", "LinkedIn");
+            seedCandidate("EMP187", "Om Singrore", "om.singrore@textorasms.com", "Project Manager", "Product", "15-08-2026", "Rohit HR", "Delhi", "9876543211", 1800000.0, "Ongoing", "EY", "Criminal Check", "Naukri");
+            seedCandidate("EMP129", "Saumya Katare", "saumya.katare@textorasms.com", "IOS Developer", "Engineering", "20-08-2026", "Aman HR", "Mumbai", "9876543212", 1500000.0, "Pending", "PWC", "Education Verification", "Indeed");
+            seedCandidate("EMP201", "Priya Sharma", "priya.sharma@textorasms.com", "HR Director", "HR", "22-08-2026", "Rohit HR", "Pune", "9876543213", 1400000.0, "Completed", "KPMG", "Address Verification", "Referral");
+            seedCandidate("EMP601", "Neha Verma", "neha.verma@textorasms.com", "HR Manager", "HR", "01-09-2026", "Aman HR", "Hyderabad", "9876543214", 1100000.0, "Ongoing", "EY", "Past Employment", "LinkedIn");
+            seedCandidate("EMP701", "Amit Project", "amit.project@textorasms.com", "Project Manager", "Project Management", "05-09-2026", "Rohit HR", "Bangalore", "9876543215", 2500000.0, "Completed", "PWC", "Criminal Check", "Naukri");
             System.out.println("✅ Seeded BGV Candidates.");
 
         // SEED ONBOARDING CANDIDATES
         seedOnboardCandidate("Jasmin Singh", "jasmin@gmail.com", "9727261825", "19/Apr/2026", "In Progress", false);
-        seedOnboardCandidate("Avinash Singh", "whitecircle768@gmail.com", "7509759872", "05/May/2026", "In Progress", true);
+        seedOnboardCandidate("Avinash Singh", "avinash.singh768@textorasms.com", "7509759872", "05/May/2026", "In Progress", true);
         seedOnboardCandidate("Dhaval Pandya", "dhavalpandya22@gmail.com", "7573002702", "01/May/2026", "In Progress", true);
         seedOnboardCandidate("Anurag Joshi", "anurag.csd@gmail.com", "7573002700", "16/Mar/2026", "In Progress", true);
         seedOnboardCandidate("JAY PATEL", "aku.patel2112@gmail.com", "6352736136", "23/Feb/2026", "In Progress", true);
@@ -2838,7 +2846,7 @@ public class DatabaseSeeder implements CommandLineRunner {
                 pEmp1.setPassword("{noop}welcome123");
                 pEmp1.setRole(pendingEmpRole);
                 pEmp1.setFullName("Ram Sharma");
-                pEmp1.setEmail("ram.sharma@textoratech.com");
+                pEmp1.setEmail("ram.sharma@textorasms.com");
                 pEmp1.setStatus("PENDING");
 
                 EmployeeProfile pProfile1 = new EmployeeProfile();
@@ -2865,7 +2873,7 @@ public class DatabaseSeeder implements CommandLineRunner {
                 pEmp2.setPassword("{noop}welcome123");
                 pEmp2.setRole(pendingEmpRole);
                 pEmp2.setFullName("Raj K Sinha");
-                pEmp2.setEmail("raj.sinha@textoratech.com");
+                pEmp2.setEmail("raj.sinha@textorasms.com");
                 pEmp2.setStatus("PENDING");
 
                 EmployeeProfile pProfile2 = new EmployeeProfile();
@@ -2955,6 +2963,13 @@ public class DatabaseSeeder implements CommandLineRunner {
         t.setTeamName(name);
         t.setDepartmentName(dept);
         t.setDescription(desc);
+        User defaultManager = userRepository.findByUsername("EMP0001")
+                .or(() -> userRepository.findByUsername("ADMIN001"))
+                .or(() -> userRepository.findByUsername("EMP114"))
+                .orElse(null);
+        if (defaultManager != null) {
+            t.setManager(defaultManager);
+        }
         teamRepository.save(t);
     }
 

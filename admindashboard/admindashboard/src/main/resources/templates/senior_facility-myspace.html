@@ -225,6 +225,11 @@
         .status-pill.expired { background: #fee2e2; color: #b91c1c; }
         .status-pill.on-call { background: #fef3c7; color: #d97706; }
         .status-pill.renewal { background: #ffedd5; color: #ea580c; }
+    
+        /* FontAwesome glyph protection */
+        .fa,.fas,.far,.fab,.fal,.fa-solid,.fa-regular,.fa-brands,[class^="fa-"],[class*=" fa-"]{font-family:'Font Awesome 6 Free','Font Awesome 6 Brands','FontAwesome'!important;}
+        .fas,.fa-solid{font-weight:900!important;}.far,.fa-regular{font-weight:400!important;}
+        .fab,.fa-brands{font-family:'Font Awesome 6 Brands'!important;font-weight:400!important;}
     </style>
 </head>
 <body>

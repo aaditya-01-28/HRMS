@@ -96,6 +96,11 @@
         .update-textarea:focus { border-color: var(--bs-primary); box-shadow: 0 0 0 3px rgba(30, 58, 138, 0.1); background-color: #ffffff !important; }
 
         .timer-display { font-variant-numeric: tabular-nums; letter-spacing: 2px; }
+    
+        /* FontAwesome glyph protection */
+        .fa,.fas,.far,.fab,.fal,.fa-solid,.fa-regular,.fa-brands,[class^="fa-"],[class*=" fa-"]{font-family:'Font Awesome 6 Free','Font Awesome 6 Brands','FontAwesome'!important;}
+        .fas,.fa-solid{font-weight:900!important;}.far,.fa-regular{font-weight:400!important;}
+        .fab,.fa-brands{font-family:'Font Awesome 6 Brands'!important;font-weight:400!important;}
     </style>
 </head>
 <body>

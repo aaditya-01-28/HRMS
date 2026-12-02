@@ -1,267 +1,133 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en" xmlns:th="http://www.thymeleaf.org">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Login - IT Head My Space</title>
+    <title>IT Leadership Sign In | Textora Technology</title>
     <link rel="icon" type="image/png" href="/images/textoratech2-logo.png">
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
-    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-            font-family: Arial, sans-serif;
-        }
-
-        body {
-            font-family: Arial, sans-serif;
-            font-size: 14px;
-            background: #e5e7eb;
-            margin: 0;
-            padding: 0;
-            height: 100vh;
-            overflow: hidden;
-        }
-
-        .split-screen-container {
-            display: flex;
-            width: 100%;
-            height: 100vh;
-        }
-
-        .left-banner-side {
-            flex: 1;
-            background: linear-gradient(rgba(0, 0, 0, 0.1), rgba(0, 0, 0, 0.1)),
-                        url('/images/Reception.png');
-            background-size: cover;
-            background-position: center;
-            display: none;
-        }
-
-        @media (min-width: 768px) {
-            .left-banner-side {
-                display: block;
-            }
-        }
-
-        .right-login-side {
-            width: 100%;
-            background-color: #f8fafc; border-left: 1px solid #e2e8f0;
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-            align-items: center;
-            position: relative;
-            padding: 40px;
-        }
-
-        @media (min-width: 768px) {
-            .right-login-side {
-                width: 45%;
-                flex-shrink: 0;
-            }
-        }
-
-        .btn-circular-back {
-            position: absolute;
-            top: 30px;
-            left: 30px;
-            width: 46px;
-            height: 46px;
-            background: #002D72;
-            color: #fff !important;
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            text-decoration: none;
-            font-size: 18px;
-            box-shadow: 0 4px 10px rgba(0, 102, 255, .3);
-        }
-
-        .btn-circular-back:hover {
-            background: #001A4A;
-        }
-
-        .brand-logo-card {
-            margin-bottom: 35px;
-        }
-
-        .brand-logo-card img {
-            height: 85px;
-            border-radius: 12px;
-            object-fit: contain;
-        }
-
-        .welcome-headline {
-            font-size: 20px;
-            font-weight: 700;
-            color: #000;
-            margin-bottom: 35px;
-        }
-
-        .login-form-box {
-            width: 100%;
-            max-width: 360px;
-        }
-
-        .input-wrapper-group {
-            position: relative;
-            margin-bottom: 20px;
-        }
-
-        .input-label-caption {
-            display: block;
-            font-size: 14px;
-            font-weight: 600;
-            color: #222;
-            margin-bottom: 6px;
-        }
-
-        .input-icon-decor {
-            position: absolute;
-            left: 14px;
-            top: 41px;
-            color: #666;
-            font-size: 14px;
-        }
-
-        .sso-input-field {
-            width: 100%;
-            background: #bcbcbc;
-            border: 1px solid #888;
-            border-radius: 6px;
-            padding: 10px 15px 10px 40px;
-            font-size: 14px;
-            color: #000;
-            outline: none;
-        }
-
-        .sso-input-field:focus {
-            border-color: #002D72;
-        }
-
-        .link-forgot-password {
-            color: #ef4444;
-            font-size: 14px;
-            font-weight: 700;
-            text-decoration: none;
-            display: inline-block;
-            margin-bottom: 25px;
-        }
-
-        .link-forgot-password:hover {
-            color: #dc2626;
-        }
-
-        .btn-continue-sso {
-            width: 100%;
-            background: #1e3a8a;
-            color: #fff;
-            font-weight: 600;
-            font-size: 14px;
-            padding: 12px;
-            border-radius: 8px;
-            border: none;
-            cursor: pointer;
-            box-shadow: 0 4px 12px rgba(37, 99, 235, .25);
-        }
-
-        .btn-continue-sso:hover {
-            background: #1d4ed8;
-        }
-
-        .auth-error {
-            color: #dc2626;
-            font-size: 14px;
-            font-weight: 700;
-            margin-bottom: 15px;
-        }
-
-        .social-footer-row {
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            gap: 32px;
-            margin-top: 60px;
-        }
-
-        .social-icon-anchor {
-            color: #000;
-            font-size: 24px;
-            text-decoration: none;
-        }
-
-        .social-icon-anchor:hover {
-            color: #1e3a8a;
-        }
+        :root {--font:'Plus Jakarta Sans',system-ui,-apple-system,sans-serif;--green:#0bae43;--green-glow:rgba(11,174,67,0.25);}
+        *,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+        body{font-family:var(--font);background:#f1f5f9;min-height:100vh;display:flex;align-items:stretch;-webkit-font-smoothing:antialiased;}
+        .split{display:flex;width:100%;min-height:100vh;}
+        .left-panel{flex:1.1;padding:56px 52px;background:radial-gradient(circle at 15% 20%,rgba(11,174,67,0.2) 0%,transparent 50%),radial-gradient(circle at 85% 80%,rgba(37,99,235,0.15) 0%,transparent 50%),radial-gradient(rgba(255,255,255,0.05) 1px,transparent 1px),#090d16;background-size:100% 100%,100% 100%,28px 28px,100% 100%;color:#fff;display:flex;flex-direction:column;justify-content:space-between;}
+        .lp-top{display:flex;flex-direction:column;gap:24px;}
+        .back-link{display:inline-flex;align-items:center;gap:8px;color:#94a3b8;text-decoration:none;font-size:0.84rem;font-weight:600;width:fit-content;transition:color 0.15s;}
+        .back-link:hover{color:#4ade80;}
+        .back-link svg{width:16px;height:16px;}
+        .brand-logo-dark{height:38px;width:auto;max-width:220px;filter:drop-shadow(0 2px 8px rgba(0,0,0,0.5));}
+        .module-badge{display:inline-flex;align-items:center;gap:8px;background:rgba(11,174,67,0.15);border:1px solid rgba(11,174,67,0.4);padding:5px 13px;border-radius:100px;font-size:0.74rem;font-weight:700;letter-spacing:0.5px;text-transform:uppercase;color:#4ade80;width:fit-content;}
+        .module-badge svg{width:13px;height:13px;}
+        .accent-h{font-size:1.85rem;font-weight:800;line-height:1.25;letter-spacing:-0.02em;color:#f8fafc;}
+        .accent-h span{background:linear-gradient(135deg,#4ade80,#22c55e);-webkit-background-clip:text;-webkit-text-fill-color:transparent;}
+        .accent-p{font-size:0.9rem;color:#94a3b8;line-height:1.6;}
+        .metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:4px;}
+        .metric{background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.08);border-radius:12px;padding:16px;text-align:center;}
+        .metric-v{font-size:1.4rem;font-weight:800;color:#4ade80;display:block;}
+        .metric-l{font-size:0.7rem;color:#64748b;font-weight:600;text-transform:uppercase;letter-spacing:0.4px;margin-top:4px;display:block;}
+        .lp-foot{display:flex;align-items:center;justify-content:space-between;border-top:1px solid rgba(255,255,255,0.08);padding-top:20px;font-size:0.78rem;color:#64748b;}
+        .status-wrap{display:flex;align-items:center;gap:7px;color:#94a3b8;font-weight:500;}
+        .dot{width:7px;height:7px;border-radius:50%;background:#22c55e;box-shadow:0 0 8px #22c55e;animation:pulse 2s infinite;}
+        @keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:0.6;transform:scale(1.2)}}
+        .right-panel{width:500px;background:#fff;padding:56px 48px;display:flex;flex-direction:column;justify-content:center;border-left:1px solid #e2e8f0;}
+        .rp-inner{max-width:380px;width:100%;margin:0 auto;}
+        .auth-h{font-size:1.5rem;font-weight:800;color:#0f172a;letter-spacing:-0.02em;margin-bottom:6px;}
+        .auth-p{font-size:0.88rem;color:#64748b;line-height:1.5;margin-bottom:28px;}
+        .form-group{margin-bottom:18px;}
+        .form-label{display:block;font-size:0.83rem;font-weight:600;color:#334155;margin-bottom:6px;}
+        .input-wrap{position:relative;display:flex;align-items:center;}
+        .input-icon{position:absolute;left:13px;width:17px;height:17px;color:#94a3b8;pointer-events:none;}
+        .form-input{width:100%;height:46px;padding:10px 14px 10px 40px;font-family:inherit;font-size:0.9rem;font-weight:500;color:#0f172a;background:#f8fafc;border:1.5px solid #e2e8f0;border-radius:10px;outline:none;transition:all 0.2s;}
+        .form-input::placeholder{color:#94a3b8;font-weight:400;}
+        .form-input:focus{background:#fff;border-color:var(--green);box-shadow:0 0 0 4px var(--green-glow);}
+        .toggle-pwd{position:absolute;right:10px;background:none;border:none;padding:6px;color:#94a3b8;cursor:pointer;border-radius:6px;display:flex;align-items:center;transition:color 0.15s,background 0.15s;}
+        .toggle-pwd:hover{color:#334155;background:#f1f5f9;}
+        .toggle-pwd svg{width:17px;height:17px;}
+        .forgot-row{text-align:right;margin-bottom:20px;}
+        .forgot-link{font-size:0.82rem;font-weight:600;color:#2563eb;text-decoration:none;}
+        .forgot-link:hover{text-decoration:underline;}
+        .submit-btn{width:100%;height:46px;background:linear-gradient(135deg,#0bae43,#099b3a);border:none;border-radius:10px;color:#fff;font-family:inherit;font-size:0.93rem;font-weight:700;display:flex;align-items:center;justify-content:center;gap:10px;cursor:pointer;box-shadow:0 10px 20px -5px rgba(11,174,67,0.35);transition:all 0.2s;}
+        .submit-btn:hover{background:linear-gradient(135deg,#099b3a,#078230);transform:translateY(-1px);box-shadow:0 14px 28px -5px rgba(11,174,67,0.45);}
+        .submit-btn svg{width:17px;height:17px;transition:transform 0.2s;}
+        .submit-btn:hover svg{transform:translateX(3px);}
+        .alert-box{display:flex;align-items:center;gap:10px;padding:11px 14px;border-radius:10px;font-size:0.84rem;font-weight:500;margin-bottom:18px;}
+        .alert-box.error{background:#fef2f2;border:1px solid #fecaca;color:#b91c1c;}
+        .alert-box svg{width:17px;height:17px;flex-shrink:0;}
+        .footer-note{margin-top:28px;text-align:center;font-size:0.78rem;color:#94a3b8;}
+        .footer-note a{color:#0f172a;font-weight:600;text-decoration:none;}
+        .footer-note a:hover{color:var(--green);}
+        @media(max-width:991px){.left-panel{display:none;}.right-panel{width:100%;border:none;padding:40px 24px;}}
     </style>
 </head>
 <body>
+<svg xmlns="http://www.w3.org/2000/svg" style="display:none;">
+  <symbol id="ico-user" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></symbol>
+  <symbol id="ico-lock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></symbol>
+  <symbol id="ico-eye" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></symbol>
+  <symbol id="ico-eye-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"/><line x1="1" y1="1" x2="23" y2="23"/></symbol>
+  <symbol id="ico-arrow-left" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></symbol>
+  <symbol id="ico-arrow-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></symbol>
+  <symbol id="ico-alert" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></symbol>
+</svg>
 
-<div class="split-screen-container">
-    <div class="left-banner-side"></div>
-    <div class="right-login-side">
-        <a href="/senior_it/dashboard" class="btn-circular-back">
-            <i class="fa-solid fa-arrow-left"></i>
-        </a>
-
-        <div class="text-center mb-4" style="margin-bottom: 25px;">
-            <img src="/images/textora-brand-light.png" alt="Textora Technologies" style="height: 52px; width: auto; object-fit: contain;">
+<div class="split">
+    <div class="left-panel">
+        <div class="lp-top">
+            <a href="/default-redirect" class="back-link"><svg><use href="#ico-arrow-left"></use></svg><span>Back to Portal Home</span></a>
+            <div>
+                <img src="/images/Textora_Monochrome_White.svg" alt="Textora" class="brand-logo-dark" onerror="this.onerror=null;this.src='/images/textoratech2-logo.png';">
+                <div class="module-badge" style="margin-top:14px;"><svg><use href="#ico-lock"></use></svg><span>Senior IT Portal</span></div>
+            </div>
+            <div>
+                <h2 class="accent-h">Secure. Fast.<br><span>Reliable.</span></h2>
+                <p class="accent-p" style="margin-top:10px;">Infrastructure monitoring, IT asset management, security governance and software license tracking dashboards.</p>
+            </div>
+            <div class="metrics">
+                <div class="metric"><span class="metric-v">IT</span><span class="metric-l">Hub</span></div>
+                <div class="metric"><span class="metric-v">SOC</span><span class="metric-l">Monitored</span></div>
+                <div class="metric"><span class="metric-v">256</span><span class="metric-l">Bit SSL</span></div>
+            </div>
         </div>
-
-        <h2 class="welcome-headline">IT Head My Space Login</h2>
-
-        <div class="login-form-box">
-            <form th:action="@{/senior_it/login}" method="POST">
-                <div class="input-wrapper-group">
-                    <label class="input-label-caption">Username or Employee ID</label>
-                    <i class="fa-solid fa-user input-icon-decor"></i>
-                    <input type="text" class="sso-input-field" name="username" placeholder="Enter Employee ID" required>
+        <div class="lp-foot">
+            <div class="status-wrap"><span class="dot"></span><span>System Online</span></div>
+            <span>&copy; 2026 Textora Technologies</span>
+        </div>
+    </div>
+    <div class="right-panel">
+        <div class="rp-inner">
+            <img src="/images/Textora_Light_Background.svg" alt="Textora" style="height:36px;width:auto;max-width:200px;display:block;margin-bottom:22px;" onerror="this.onerror=null;this.src='/images/textoratech2-logo.png';">
+            <h2 class="auth-h">IT Leadership Sign In</h2>
+            <p class="auth-p">Enter your Textora credentials to continue.</p>
+            <div th:if="${error}" class="alert-box error"><svg><use href="#ico-alert"></use></svg><span th:text="${error}">Invalid credentials.</span></div>
+            <form action="/senior-it/login" method="POST">
+                
+                <div class="form-group">
+                    <label class="form-label">Employee ID or Email</label>
+                    <div class="input-wrap">
+                        <svg class="input-icon"><use href="#ico-user"></use></svg>
+                        <input type="text" name="username" class="form-input" placeholder="e.g. EMP114" required autocomplete="username">
+                    </div>
                 </div>
-
-                <div class="input-wrapper-group">
-                    <label class="input-label-caption">Password</label>
-                    <i class="fa-solid fa-lock input-icon-decor"></i>
-                    <input type="password" class="sso-input-field" name="password" id="spacePassword" placeholder="*****" style="padding-right: 40px;" required>
-                    <i class="fa-solid fa-eye" style="position: absolute; right: 14px; top: 41px; cursor: pointer; color: #666;" onclick="togglePassword()"></i>
+                <div class="form-group">
+                    <label class="form-label">Password</label>
+                    <div class="input-wrap">
+                        <svg class="input-icon"><use href="#ico-lock"></use></svg>
+                        <input type="password" id="pwd__senior-it_login" name="password" class="form-input" placeholder="Enter your password" required style="padding-right:42px;" autocomplete="current-password">
+                        <button type="button" class="toggle-pwd" onclick="toggleP('pwd__senior-it_login','eye__senior-it_login')" title="Toggle visibility"><svg id="eye__senior-it_login"><use href="#ico-eye"></use></svg></button>
+                    </div>
                 </div>
-
-                <div th:if="${authError}" class="auth-error">
-                    <span th:text="${authError}"></span>
-                </div>
-
-                <a href="/forgot-password" class="link-forgot-password">Forgot Password?</a>
-
-                <button type="submit" class="btn-continue-sso">Continue to My Space</button>
+                <div class="forgot-row"><a href="/forgot-password" class="forgot-link">Forgot Password?</a></div>
+                <button type="submit" class="submit-btn"><span>Access IT Dashboard</span><svg><use href="#ico-arrow-right"></use></svg></button>
             </form>
-        </div>
-
-        <div class="social-footer-row">
-            <a href="#" class="social-icon-anchor"><i class="fa-brands fa-instagram"></i></a>
-            <a href="#" class="social-icon-anchor"><i class="fa-brands fa-linkedin"></i></a>
-            <a href="#" class="social-icon-anchor"><i class="fa-regular fa-envelope"></i></a>
-            <a href="#" class="social-icon-anchor"><i class="fa-brands fa-whatsapp"></i></a>
+            <p class="footer-note">Need help? <a href="mailto:support@textoratech.com">support@textoratech.com</a></p>
         </div>
     </div>
 </div>
-
 <script>
-    function togglePassword() {
-        const passwordField = document.getElementById('spacePassword');
-        const eyeIcon = document.querySelector('.fa-eye, .fa-eye-slash');
-        if (passwordField.type === 'password') {
-            passwordField.type = 'text';
-            eyeIcon.classList.remove('fa-eye');
-            eyeIcon.classList.add('fa-eye-slash');
-        } else {
-            passwordField.type = 'password';
-            eyeIcon.classList.remove('fa-eye-slash');
-            eyeIcon.classList.add('fa-eye');
-        }
-    }
+function toggleP(iId,eId){const i=document.getElementById(iId),e=document.getElementById(eId);if(!i||!e)return;if(i.type==="password"){i.type="text";e.innerHTML='<use href="#ico-eye-off"></use>';}else{i.type="password";e.innerHTML='<use href="#ico-eye"></use>';}}
 </script>
 </body>
 </html>

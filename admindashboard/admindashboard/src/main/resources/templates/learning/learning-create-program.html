@@ -88,7 +88,12 @@
     .btn-cancel:hover { background: #f8fafc; }
     .btn-submit { background: #0052cc; border: none; padding: 9px 24px; border-radius: 6px; font-size: 13px; color: #fff; font-weight: 600; cursor: pointer; }
     .btn-submit:hover { background: #0043a6; }
-</style>
+
+        /* FontAwesome glyph protection */
+        .fa,.fas,.far,.fab,.fal,.fa-solid,.fa-regular,.fa-brands,[class^="fa-"],[class*=" fa-"]{font-family:'Font Awesome 6 Free','Font Awesome 6 Brands','FontAwesome'!important;}
+        .fas,.fa-solid{font-weight:900!important;}.far,.fa-regular{font-weight:400!important;}
+        .fab,.fa-brands{font-family:'Font Awesome 6 Brands'!important;font-weight:400!important;}
+    </style>
 </head>
 <body>
 

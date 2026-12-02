@@ -62,6 +62,11 @@
 
         .comment-box { background: linear-gradient(to right, #f8fafc, #ffffff); border-left: 4px solid var(--bs-primary); padding: 18px 20px; border-radius: 0 12px 12px 0; font-size: 0.9rem; color: #334155; font-style: italic; margin-top: 15px; line-height: 1.6; position: relative; transition: var(--transition); }
         .comment-box:hover { border-left-color: var(--bs-accent); background: linear-gradient(to right, #eff6ff, #ffffff); }
+    
+        /* FontAwesome glyph protection */
+        .fa,.fas,.far,.fab,.fal,.fa-solid,.fa-regular,.fa-brands,[class^="fa-"],[class*=" fa-"]{font-family:'Font Awesome 6 Free','Font Awesome 6 Brands','FontAwesome'!important;}
+        .fas,.fa-solid{font-weight:900!important;}.far,.fa-regular{font-weight:400!important;}
+        .fab,.fa-brands{font-family:'Font Awesome 6 Brands'!important;font-weight:400!important;}
     </style>
 </head>
 <body>

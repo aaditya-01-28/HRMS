@@ -1,6 +1,7 @@
 package com.example.admindashboard.model;
 
 import com.fasterxml.jackson.annotation.JsonIgnore;
+import com.fasterxml.jackson.annotation.JsonProperty;
 import jakarta.persistence.*;
 
 import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
@@ -20,6 +21,8 @@ public class User {
     // LOGIN CREDENTIALS
     @Column(unique = true, nullable = false)
     private String username;
+
+    @JsonProperty(access = JsonProperty.Access.WRITE_ONLY)
     private String password;
 
     // BASIC IDENTIFICATION

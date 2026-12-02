@@ -347,4 +347,5 @@ public class ThymeleafSyntaxTest {
             org.junit.jupiter.api.Assertions.fail(e.getMessage());
         }
     }
+
 }
